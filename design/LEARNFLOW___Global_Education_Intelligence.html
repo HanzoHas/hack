@@ -1,0 +1,1496 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LEARNFLOW — Global Education Intelligence</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="60e03b45e07a7e5d===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'cyan-glow': '#06B6D4',
+        'emerald-signal': '#10B981',
+        'amber-signal': '#F59E0B',
+        'crimson-signal': '#EF4444',
+        'navy-rail': '#0B1526',
+        'navy-rail-elevated': '#132038',
+        'navy-rail-border': '#1E304F',
+        'light-primary': '#131B2E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DAE2FD',
+        'light-on-primary-container': '#131B2E',
+        'light-secondary': '#006780',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DDF4FF',
+        'light-on-secondary-container': '#003543',
+        'light-tertiary': '#006C49',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#BEFFDB',
+        'light-on-tertiary-container': '#002113',
+        'light-error': '#BF0715',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-warning': '#904D00',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFDCC3',
+        'light-on-warning-container': '#2F1500',
+        'light-background': '#F6F8FB',
+        'light-on-background': '#0B1C30',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E5EEFF',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5FA',
+        'light-surface-container': '#E8EEF6',
+        'light-surface-container-high': '#DCE5F2',
+        'light-surface-container-highest': '#D1DDEC',
+        'light-on-surface': '#0B1C30',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#454E5E',
+        'light-outline': '#68788F',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#0F172A',
+        'light-inverse-on-surface': '#EAF1FF',
+        'light-inverse-primary': '#BEC6E0',
+        'dark-primary': '#BEC6E0',
+        'dark-on-primary': '#131B2E',
+        'dark-primary-container': '#1E293B',
+        'dark-on-primary-container': '#DAE2FD',
+        'dark-secondary': '#6CD3F7',
+        'dark-on-secondary': '#003543',
+        'dark-secondary-container': '#004E61',
+        'dark-on-secondary-container': '#DDF4FF',
+        'dark-tertiary': '#4EDEA3',
+        'dark-on-tertiary': '#003824',
+        'dark-tertiary-container': '#005236',
+        'dark-on-tertiary-container': '#BEFFDB',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000B',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-warning': '#FFB77D',
+        'dark-on-warning': '#4D2600',
+        'dark-warning-container': '#6E3900',
+        'dark-on-warning-container': '#FFDCC3',
+        'dark-background': '#060D1A',
+        'dark-on-background': '#E2ECFA',
+        'dark-surface': '#0B1526',
+        'dark-surface-dim': '#060D1A',
+        'dark-surface-bright': '#1E2D45',
+        'dark-surface-container-lowest': '#08101E',
+        'dark-surface-container-low': '#0F1B2E',
+        'dark-surface-container': '#142238',
+        'dark-surface-container-high': '#1B2B45',
+        'dark-surface-container-highest': '#243654',
+        'dark-on-surface': '#E2ECFA',
+        'dark-surface-variant': '#1E293B',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#64748B',
+        'dark-outline-variant': '#26364D',
+        'dark-inverse-surface': '#F1F5FA',
+        'dark-inverse-on-surface': '#0B1C30',
+        'dark-inverse-primary': '#131B2E',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <a href="#main-content" class="sr-only bg-light-primary text-light-on-primary focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-gutter-md focus:py-gutter-sm focus:rounded-sm font-label text-label-md">
+    Skip to main intelligence workspace
+  </a>
+
+  <div class="min-h-screen flex bg-light-background">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="mobile-sidebar-backdrop" class="fixed inset-0 bg-navy-rail/70 z-40 hidden lg:hidden" aria-hidden="true"></div>
+
+    <!-- Persistent Midnight-Navy Sidebar -->
+    <aside id="app-sidebar" aria-label="Primary Navigation" class="fixed lg:sticky top-0 left-0 z-50 min-h-screen w-64 bg-navy-rail text-dark-on-surface border-r border-navy-rail-border flex flex-col justify-between transition-transform duration-surface-enter ease-surface-enter -translate-x-full lg:translate-x-0 shrink-0">
+      <div class="flex flex-col">
+        <!-- Brand Header & Collapse Toggle -->
+        <div class="h-14 px-gutter-lg border-b border-navy-rail-border flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <div class="w-7 h-7 rounded-sm bg-cyan-glow/15 border border-cyan-glow/40 flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px] text-cyan-glow" aria-hidden="true">public</span>
+            </div>
+            <div class="sidebar-label truncate">
+              <span class="font-headline text-title-md text-dark-on-surface tracking-tight" data-design-text-token="title-md">LEARNFLOW</span>
+            </div>
+          </div>
+          <button id="sidebar-collapse-btn" type="button" aria-label="Toggle sidebar width" title="Collapse navigation" class="hidden lg:inline-flex items-center justify-center w-7 h-7 rounded-sm text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-navy-rail-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-glow">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dock_to_left</span>
+          </button>
+          <button id="mobile-sidebar-close" type="button" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-7 h-7 rounded-sm text-dark-on-surface-variant hover:text-dark-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Organization Selector -->
+        <div class="px-gutter-md py-gutter-md border-b border-navy-rail-border sidebar-label">
+          <label for="org-selector" class="sr-only">Organization Network</label>
+          <select id="org-selector" class="w-full bg-navy-rail-elevated border border-navy-rail-border rounded-sm px-gutter-sm py-gutter-xs font-label text-label-md text-dark-on-surface focus:outline-none focus:ring-1 focus:ring-cyan-glow">
+            <option value="global">Global Education Alliance (Demo)</option>
+            <option value="kenya">Ministry of Education — Kenya</option>
+            <option value="colombia">Secretaría de Educación — Colombia</option>
+            <option value="india">State Education Grid — India</option>
+          </select>
+        </div>
+
+        <!-- Navigation Groups -->
+        <nav class="px-gutter-sm py-gutter-md flex flex-col gap-gutter-lg overflow-y-auto">
+          <div>
+            <p class="px-gutter-sm mb-gutter-xs font-label text-label-sm uppercase text-dark-on-surface-variant sidebar-label" data-design-text-token="label-sm">Overview</p>
+            <ul class="flex flex-col gap-gutter-xs">
+              <li>
+                <a href="#global-intelligence" data-nav-item="global-intelligence" aria-current="page" title="Global Intelligence" class="nav-link flex items-center gap-gutter-md px-gutter-sm py-gutter-sm rounded-sm bg-navy-rail-elevated border border-cyan-glow/30 text-dark-on-surface font-label text-label-lg">
+                  <span class="material-symbols-outlined text-[18px] text-cyan-glow shrink-0" aria-hidden="true">globe</span>
+                  <span class="sidebar-label truncate" data-design-text-token="label-lg">Global Intelligence</span>
+                </a>
+              </li>
+              <li>
+                <a href="#education-insights" data-nav-item="education-insights" title="Education Insights" class="nav-link flex items-center gap-gutter-md px-gutter-sm py-gutter-sm rounded-sm text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-navy-rail-elevated font-label text-label-lg transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">insights</span>
+                  <span class="sidebar-label truncate" data-design-text-token="label-lg">Education Insights</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <p class="px-gutter-sm mb-gutter-xs font-label text-label-sm uppercase text-dark-on-surface-variant sidebar-label" data-design-text-token="label-sm">Student Intelligence</p>
+            <ul class="flex flex-col gap-gutter-xs">
+              <li>
+                <a href="#early-warning" data-nav-item="early-warning" title="Early Warning System" class="nav-link flex items-center gap-gutter-md px-gutter-sm py-gutter-sm rounded-sm text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-navy-rail-elevated font-label text-label-lg transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">warning</span>
+                  <span class="sidebar-label truncate" data-design-text-token="label-lg">Early Warning System</span>
+                </a>
+              </li>
+              <li>
+                <a href="#student-directory" data-nav-item="student-directory" title="Student Directory" class="nav-link flex items-center gap-gutter-md px-gutter-sm py-gutter-sm rounded-sm text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-navy-rail-elevated font-label text-label-lg transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">groups</span>
+                  <span class="sidebar-label truncate" data-design-text-token="label-lg">Student Directory</span>
+                </a>
+              </li>
+              <li>
+                <a href="#risk-analysis" data-nav-item="risk-analysis" title="Risk Analysis" class="nav-link flex items-center gap-gutter-md px-gutter-sm py-gutter-sm rounded-sm text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-navy-rail-elevated font-label text-label-lg transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">analytics</span>
+                  <span class="sidebar-label truncate" data-design-text-token="label-lg">Risk Analysis</span>
+                </a>
+              </li>
+              <li>
+                <a href="#intervention-cases" data-nav-item="intervention-cases" title="Intervention Cases" class="nav-link flex items-center gap-gutter-md px-gutter-sm py-gutter-sm rounded-sm text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-navy-rail-elevated font-label text-label-lg transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">assignment_ind</span>
+                  <span class="sidebar-label truncate" data-design-text-token="label-lg">Intervention Cases</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <p class="px-gutter-sm mb-gutter-xs font-label text-label-sm uppercase text-dark-on-surface-variant sidebar-label" data-design-text-token="label-sm">Resource Intelligence</p>
+            <ul class="flex flex-col gap-gutter-xs">
+              <li>
+                <a href="#resource-map" data-nav-item="resource-map" title="Global Resource Map" class="nav-link flex items-center gap-gutter-md px-gutter-sm py-gutter-sm rounded-sm text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-navy-rail-elevated font-label text-label-lg transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">map</span>
+                  <span class="sidebar-label truncate" data-design-text-token="label-lg">Global Resource Map</span>
+                </a>
+              </li>
+              <li>
+                <a href="#materials-inventory" data-nav-item="materials-inventory" title="Materials Inventory" class="nav-link flex items-center gap-gutter-md px-gutter-sm py-gutter-sm rounded-sm text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-navy-rail-elevated font-label text-label-lg transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">inventory_2</span>
+                  <span class="sidebar-label truncate" data-design-text-token="label-lg">Materials Inventory</span>
+                </a>
+              </li>
+              <li>
+                <a href="#resource-redistribution" data-nav-item="resource-redistribution" title="Resource Redistribution" class="nav-link flex items-center gap-gutter-md px-gutter-sm py-gutter-sm rounded-sm text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-navy-rail-elevated font-label text-label-lg transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">swap_horiz</span>
+                  <span class="sidebar-label truncate" data-design-text-token="label-lg">Resource Redistribution</span>
+                </a>
+              </li>
+              <li>
+                <a href="#resource-requests" data-nav-item="resource-requests" title="Resource Requests" class="nav-link flex items-center gap-gutter-md px-gutter-sm py-gutter-sm rounded-sm text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-navy-rail-elevated font-label text-label-lg transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">request_quote</span>
+                  <span class="sidebar-label truncate" data-design-text-token="label-lg">Resource Requests</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <p class="px-gutter-sm mb-gutter-xs font-label text-label-sm uppercase text-dark-on-surface-variant sidebar-label" data-design-text-token="label-sm">Interventions &amp; Analytics</p>
+            <ul class="flex flex-col gap-gutter-xs">
+              <li>
+                <a href="#intervention-planner" data-nav-item="intervention-planner" title="Intervention Planner" class="nav-link flex items-center gap-gutter-md px-gutter-sm py-gutter-sm rounded-sm text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-navy-rail-elevated font-label text-label-lg transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">event_note</span>
+                  <span class="sidebar-label truncate" data-design-text-token="label-lg">Intervention Planner</span>
+                </a>
+              </li>
+              <li>
+                <a href="#retention-analytics" data-nav-item="retention-analytics" title="Retention &amp; Sustainability" class="nav-link flex items-center gap-gutter-md px-gutter-sm py-gutter-sm rounded-sm text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-navy-rail-elevated font-label text-label-lg transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">eco</span>
+                  <span class="sidebar-label truncate" data-design-text-token="label-lg">Sustainability Impact</span>
+                </a>
+              </li>
+              <li>
+                <a href="#data-sources" data-nav-item="data-sources" title="Data Sources &amp; AI Model" class="nav-link flex items-center gap-gutter-md px-gutter-sm py-gutter-sm rounded-sm text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-navy-rail-elevated font-label text-label-lg transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">database</span>
+                  <span class="sidebar-label truncate" data-design-text-token="label-lg">Data Sources</span>
+                </a>
+              </li>
+              <li>
+                <a href="#settings" data-nav-item="settings" title="Administration &amp; Roles" class="nav-link flex items-center gap-gutter-md px-gutter-sm py-gutter-sm rounded-sm text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-navy-rail-elevated font-label text-label-lg transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">admin_panel_settings</span>
+                  <span class="sidebar-label truncate" data-design-text-token="label-lg">Users &amp; Permissions</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <!-- User Profile Footer -->
+      <div class="p-gutter-md border-t border-navy-rail-border flex items-center gap-gutter-md">
+        <div class="w-8 h-8 rounded-full bg-cyan-glow/20 border border-cyan-glow/40 flex items-center justify-center shrink-0 font-label text-label-md text-cyan-glow">
+          ER
+        </div>
+        <div class="sidebar-label min-w-0 flex-1">
+          <p class="font-label text-label-md text-dark-on-surface truncate" data-design-text-token="label-md">Dr. Elena Rostova</p>
+          <p class="font-body text-body-sm text-dark-on-surface-variant truncate" data-design-text-token="body-sm">Global Administrator</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Application Shell -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Utility Navigation -->
+      <header class="sticky top-0 z-30 h-14 bg-light-surface border-b border-light-outline-variant px-gutter-lg lg:px-gutter-xl flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <button id="mobile-sidebar-open" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-sm border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface-variant truncate">
+            <span data-design-text-token="label-md">LEARNFLOW</span>
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">chevron_right</span>
+            <span class="hidden sm:inline" data-design-text-token="label-md">Overview</span>
+            <span class="hidden sm:inline material-symbols-outlined text-[14px]" aria-hidden="true">chevron_right</span>
+            <span id="breadcrumb-current" class="text-light-on-surface truncate" data-design-text-token="label-md">Global Intelligence</span>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm sm:gap-gutter-md">
+          <!-- Global Search -->
+          <div class="relative hidden md:block w-56 lg:w-64">
+            <span class="material-symbols-outlined text-[16px] text-light-outline absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input id="global-search" type="search" placeholder="Search country or school..." aria-label="Search countries or schools" class="w-full pl-8 pr-3 py-1.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-body text-body-sm text-light-on-surface placeholder:text-light-outline focus:outline-none focus:ring-2 focus:ring-cyan-glow focus:bg-light-surface">
+          </div>
+
+          <!-- Date Filter -->
+          <div class="hidden sm:block">
+            <label for="date-filter" class="sr-only">Reporting Period</label>
+            <select id="date-filter" class="rounded-sm bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-1.5 font-label text-label-md text-light-on-surface focus:outline-none focus:ring-2 focus:ring-cyan-glow">
+              <option value="term3">Term 3 · 2026</option>
+              <option value="30d">Last 30 Days</option>
+              <option value="ay2026">Academic Year 2026</option>
+            </select>
+          </div>
+
+          <!-- Sync Status -->
+          <div class="hidden xl:flex items-center gap-gutter-xs px-gutter-sm py-1 rounded-sm bg-light-tertiary-container/60 border border-light-tertiary/20">
+            <span class="w-2 h-2 rounded-full bg-emerald-signal" aria-hidden="true"></span>
+            <span class="font-label text-label-sm text-light-on-tertiary-container" data-design-text-token="label-sm">Synthetic Demo Sync</span>
+          </div>
+
+          <!-- Notification Center -->
+          <div class="relative">
+            <button id="notification-btn" type="button" aria-label="Open notifications (4 unread)" aria-expanded="false" class="relative inline-flex items-center justify-center w-8 h-8 rounded-sm border border-light-outline-variant bg-light-surface text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-glow">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+              <span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-light-error text-light-on-error font-label text-label-sm flex items-center justify-center tabular-nums">4</span>
+            </button>
+
+            <!-- Notification Popover -->
+            <div id="notification-popover" role="region" aria-label="Notification Center" class="hidden absolute right-0 mt-2 w-80 sm:w-96 bg-light-surface border border-light-outline-variant rounded shadow-lg z-50 overflow-hidden">
+              <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex items-center justify-between">
+                <h2 class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Intelligence Alerts</h2>
+                <span class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">4 Active</span>
+              </div>
+              <ul class="divide-y divide-light-outline-variant max-h-80 overflow-y-auto">
+                <li class="px-gutter-lg py-gutter-md hover:bg-light-surface-container-low">
+                  <div class="flex items-start gap-gutter-sm">
+                    <span class="material-symbols-outlined text-[18px] text-light-error mt-0.5" aria-hidden="true">warning</span>
+                    <div>
+                      <p class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">High-risk attendance drop flagged</p>
+                      <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Nakuru Horizon Secondary · 14 synthetic records flagged for counsellor review.</p>
+                    </div>
+                  </div>
+                </li>
+                <li class="px-gutter-lg py-gutter-md hover:bg-light-surface-container-low">
+                  <div class="flex items-start gap-gutter-sm">
+                    <span class="material-symbols-outlined text-[18px] text-light-secondary mt-0.5" aria-hidden="true">swap_horiz</span>
+                    <div>
+                      <p class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">New redistribution match (94% fit)</p>
+                      <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">420 Science Textbooks matched from St. Jude Secondary to Valley View Primary.</p>
+                    </div>
+                  </div>
+                </li>
+                <li class="px-gutter-lg py-gutter-md hover:bg-light-surface-container-low">
+                  <div class="flex items-start gap-gutter-sm">
+                    <span class="material-symbols-outlined text-[18px] text-light-tertiary mt-0.5" aria-hidden="true">check_circle</span>
+                    <div>
+                      <p class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Transfer #TR-09 receipt confirmed</p>
+                      <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">35 refurbished tablets verified at Cebu Coastal High School.</p>
+                    </div>
+                  </div>
+                </li>
+                <li class="px-gutter-lg py-gutter-md hover:bg-light-surface-container-low">
+                  <div class="flex items-start gap-gutter-sm">
+                    <span class="material-symbols-outlined text-[18px] text-light-warning mt-0.5" aria-hidden="true">inventory_2</span>
+                    <div>
+                      <p class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Resource shortage alert</p>
+                      <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Andes Valley School requested 120 mathematics workbooks.</p>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content Workspace -->
+      <main id="main-content" class="flex-1 p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-xl">
+        <!-- Page Header -->
+        <section class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+          <div>
+            <div class="flex flex-wrap items-center gap-gutter-sm mb-gutter-xs">
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-xs bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">science</span>
+                Synthetic Demo Data · Illustrative Prototype
+              </span>
+              <span class="font-mono text-mono-sm text-light-outline" data-design-text-token="mono-sm">5 Countries · 10 Regions · 30 Schools</span>
+            </div>
+            <h1 class="font-headline text-display-md-mobile lg:text-display-md text-light-on-surface text-balance" data-design-text-token="display-md">Global Education Intelligence</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty mt-gutter-xs max-w-prose" data-design-text-token="body-md">
+              Monitor educational vulnerabilities, resource distribution and intervention outcomes across your network.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button id="export-snapshot-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm bg-light-surface border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-glow">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+              <span data-design-text-token="label-lg">Export Network CSV</span>
+            </button>
+            <button id="focus-high-risk-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-navy-rail-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-glow">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">radar</span>
+              <span data-design-text-token="label-lg">Focus Priority Risk</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 6 Executive KPI Cards -->
+        <section aria-label="Network Key Performance Indicators" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-gutter-md items-stretch">
+          <!-- KPI 1 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface border border-light-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-start justify-between gap-gutter-xs">
+              <h2 class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Total students monitored</h2>
+              <button type="button" title="Total synthetic student enrollments tracked across 30 network schools." aria-label="Metric info: Total students monitored" class="text-light-outline hover:text-light-on-surface">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">info</span>
+              </button>
+            </header>
+            <div class="flex items-end justify-between gap-gutter-sm">
+              <p class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">48,920</p>
+              <svg class="w-16 h-6 text-light-secondary shrink-0" viewBox="0 0 64 24" fill="none" aria-hidden="true">
+                <polyline points="2,20 14,17 26,15 38,11 50,8 62,4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline>
+              </svg>
+            </div>
+            <p class="font-body text-body-sm text-light-tertiary tabular-nums" data-design-text-token="body-sm">+4.2% vs prior term</p>
+          </article>
+
+          <!-- KPI 2 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface border border-light-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-start justify-between gap-gutter-xs">
+              <h2 class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Students requiring intervention</h2>
+              <button type="button" title="Students flagged by early-warning attendance and academic indicators for human review." aria-label="Metric info: Students requiring intervention" class="text-light-outline hover:text-light-on-surface">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">info</span>
+              </button>
+            </header>
+            <div class="flex items-end justify-between gap-gutter-sm">
+              <p class="font-headline text-headline-lg text-light-error tabular-nums" data-design-text-token="headline-lg">1,842</p>
+              <svg class="w-16 h-6 text-light-error shrink-0" viewBox="0 0 64 24" fill="none" aria-hidden="true">
+                <polyline points="2,6 14,8 26,12 38,10 50,15 62,18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline>
+              </svg>
+            </div>
+            <p class="font-body text-body-sm text-light-tertiary tabular-nums" data-design-text-token="body-sm">-6.8% vs prior term</p>
+          </article>
+
+          <!-- KPI 3 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface border border-light-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-start justify-between gap-gutter-xs">
+              <h2 class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Schools in the network</h2>
+              <button type="button" title="Active partner schools participating in LEARNFLOW telemetry and resource sharing." aria-label="Metric info: Schools in the network" class="text-light-outline hover:text-light-on-surface">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">info</span>
+              </button>
+            </header>
+            <div class="flex items-end justify-between gap-gutter-sm">
+              <p class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">30</p>
+              <svg class="w-16 h-6 text-light-secondary shrink-0" viewBox="0 0 64 24" fill="none" aria-hidden="true">
+                <polyline points="2,18 14,18 26,14 38,14 50,10 62,6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline>
+              </svg>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">5 countries · 10 regions</p>
+          </article>
+
+          <!-- KPI 4 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface border border-light-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-start justify-between gap-gutter-xs">
+              <h2 class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Active intervention cases</h2>
+              <button type="button" title="Coordinated support plans currently in review, resource assignment, or active delivery." aria-label="Metric info: Active intervention cases" class="text-light-outline hover:text-light-on-surface">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">info</span>
+              </button>
+            </header>
+            <div class="flex items-end justify-between gap-gutter-sm">
+              <p class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">15</p>
+              <svg class="w-16 h-6 text-light-warning shrink-0" viewBox="0 0 64 24" fill="none" aria-hidden="true">
+                <polyline points="2,16 14,12 26,14 38,9 50,11 62,7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline>
+              </svg>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">11 in progress · 4 review</p>
+          </article>
+
+          <!-- KPI 5 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface border border-light-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-start justify-between gap-gutter-xs">
+              <h2 class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Materials available for reuse</h2>
+              <button type="button" title="Verified surplus textbooks, devices, and lab kits ready for redistribution." aria-label="Metric info: Materials available for reuse" class="text-light-outline hover:text-light-on-surface">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">info</span>
+              </button>
+            </header>
+            <div class="flex items-end justify-between gap-gutter-sm">
+              <p class="font-headline text-headline-lg text-light-secondary tabular-nums" data-design-text-token="headline-lg">14,680</p>
+              <svg class="w-16 h-6 text-light-secondary shrink-0" viewBox="0 0 64 24" fill="none" aria-hidden="true">
+                <polyline points="2,19 14,15 26,16 38,11 50,9 62,5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline>
+              </svg>
+            </div>
+            <p class="font-body text-body-sm text-light-tertiary tabular-nums" data-design-text-token="body-sm">+1,240 verified this month</p>
+          </article>
+
+          <!-- KPI 6 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface border border-light-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-start justify-between gap-gutter-xs">
+              <h2 class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Resources recovered (est.)</h2>
+              <button type="button" title="Estimated procurement cost avoided from confirmed-receipt resource transfers." aria-label="Metric info: Resources recovered" class="text-light-outline hover:text-light-on-surface">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">info</span>
+              </button>
+            </header>
+            <div class="flex items-end justify-between gap-gutter-sm">
+              <p class="font-headline text-headline-lg text-light-tertiary tabular-nums" data-design-text-token="headline-lg">$184.5k</p>
+              <svg class="w-16 h-6 text-light-tertiary shrink-0" viewBox="0 0 64 24" fill="none" aria-hidden="true">
+                <polyline points="2,21 14,18 26,14 38,12 50,7 62,3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline>
+              </svg>
+            </div>
+            <p class="font-body text-body-sm text-light-tertiary tabular-nums" data-design-text-token="body-sm">Confirmed receipt only</p>
+          </article>
+        </section>
+
+        <!-- SIGNATURE FEATURE: Interactive 3D World Map Section -->
+        <section id="globe-section" aria-label="Interactive 3D Global Education Intelligence Map" class="bg-navy-rail border border-navy-rail-border rounded-lg overflow-hidden flex flex-col">
+          <!-- Map Top Control Bar -->
+          <div class="px-gutter-lg py-gutter-md border-b border-navy-rail-border bg-navy-rail-elevated flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-[18px] text-cyan-glow" aria-hidden="true">layers</span>
+                <label for="layer-selector" class="font-label text-label-md text-dark-on-surface-variant">Data Layer:</label>
+              </div>
+              <select id="layer-selector" class="bg-navy-rail border border-navy-rail-border rounded-sm px-gutter-sm py-1 font-label text-label-md text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-cyan-glow">
+                <option value="dropout_risk">1. Student dropout risk</option>
+                <option value="attendance">2. School attendance</option>
+                <option value="performance">3. Educational performance</option>
+                <option value="resource_availability">4. School resource availability</option>
+                <option value="reusable_materials">5. Reusable educational materials</option>
+                <option value="resource_shortages">6. Resource shortages</option>
+                <option value="intervention_coverage">7. Intervention coverage</option>
+                <option value="sustainability_coverage">8. Sustainability education coverage</option>
+              </select>
+
+              <select id="country-filter" aria-label="Filter by country" class="bg-navy-rail border border-navy-rail-border rounded-sm px-gutter-sm py-1 font-label text-label-md text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-cyan-glow">
+                <option value="all">All 5 Countries</option>
+                <option value="KE">Kenya</option>
+                <option value="CO">Colombia</option>
+                <option value="IN">India</option>
+                <option value="PH">Philippines</option>
+                <option value="PL">Poland</option>
+              </select>
+
+              <select id="risk-filter" aria-label="Filter by risk intensity" class="bg-navy-rail border border-navy-rail-border rounded-sm px-gutter-sm py-1 font-label text-label-md text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-cyan-glow">
+                <option value="all">All Risk Levels</option>
+                <option value="high">High Risk Only</option>
+                <option value="medium">Medium &amp; High</option>
+              </select>
+            </div>
+
+            <div class="flex items-center gap-gutter-xs">
+              <button id="toggle-rotation-btn" type="button" title="Toggle reduced motion / auto-rotation" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-1 rounded-sm bg-navy-rail border border-navy-rail-border font-label text-label-sm text-dark-on-surface-variant hover:text-dark-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-glow">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">motion_photos_pause</span>
+                <span id="rotation-label" data-design-text-token="label-sm">Pause Motion</span>
+              </button>
+              <button id="zoom-in-btn" type="button" aria-label="Zoom in globe" title="Zoom in" class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-navy-rail border border-navy-rail-border text-dark-on-surface-variant hover:text-dark-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-glow">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              </button>
+              <button id="zoom-out-btn" type="button" aria-label="Zoom out globe" title="Zoom out" class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-navy-rail border border-navy-rail-border text-dark-on-surface-variant hover:text-dark-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-glow">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove</span>
+              </button>
+              <button id="reset-camera-btn" type="button" aria-label="Reset camera view" title="Reset camera" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-1 rounded-sm bg-navy-rail border border-navy-rail-border font-label text-label-sm text-dark-on-surface-variant hover:text-dark-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-glow">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">restart_alt</span>
+                <span class="hidden sm:inline" data-design-text-token="label-sm">Reset</span>
+              </button>
+              <button id="fullscreen-btn" type="button" aria-label="Toggle fullscreen map" title="Fullscreen" class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-navy-rail border border-navy-rail-border text-dark-on-surface-variant hover:text-dark-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-glow">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">fullscreen</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 3D Globe Viewport + Floating Overlays -->
+          <div class="relative grid grid-cols-1 lg:grid-cols-12 min-h-[540px]">
+            <!-- WebGL Canvas Container -->
+            <div id="globe-container" tabindex="0" role="application" aria-label="Interactive 3D World Map. Use arrow keys to rotate, plus and minus keys to zoom, or use the accessible country and school directory below." class="lg:col-span-8 relative min-h-[420px] lg:min-h-[560px] bg-dark-background overflow-hidden focus:outline-none focus:ring-2 focus:ring-inset focus:ring-cyan-glow">
+              <canvas id="globe-canvas" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
+
+              <!-- WebGL Fallback Notice (hidden when WebGL works) -->
+              <div id="webgl-fallback" class="hidden absolute inset-0 flex flex-col items-center justify-center p-gutter-xl text-center bg-navy-rail">
+                <span class="material-symbols-outlined text-[40px] text-cyan-glow mb-gutter-sm" aria-hidden="true">public_off</span>
+                <p class="font-title text-title-md text-dark-on-surface">3D WebGL view unavailable on this device</p>
+                <p class="font-body text-body-sm text-dark-on-surface-variant mt-gutter-xs max-w-md">Use the accessible Country &amp; School Intelligence Directory below to inspect all 5 countries and 30 schools.</p>
+              </div>
+
+              <!-- Floating Map Legend (Bottom Left) -->
+              <div class="absolute bottom-gutter-lg left-gutter-lg bg-navy-rail/85 backdrop-blur-md border border-navy-rail-border rounded p-gutter-md max-w-xs pointer-events-auto">
+                <div class="flex items-center justify-between gap-gutter-md mb-gutter-xs">
+                  <span id="legend-title" class="font-label text-label-md text-dark-on-surface" data-design-text-token="label-md">Student Dropout Risk</span>
+                  <span class="font-mono text-mono-sm text-cyan-glow" data-design-text-token="mono-sm">DEMO</span>
+                </div>
+                <div id="legend-items" class="flex flex-wrap items-center gap-gutter-md font-body text-body-sm text-dark-on-surface-variant">
+                  <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-crimson-signal"></span>High (&gt;15%)</span>
+                  <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-signal"></span>Medium (8–15%)</span>
+                  <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-signal"></span>Low (&lt;8%)</span>
+                </div>
+              </div>
+
+              <!-- Floating Interaction Hint (Top Left) -->
+              <div class="hidden sm:flex absolute top-gutter-lg left-gutter-lg items-center gap-gutter-xs px-gutter-sm py-1 rounded-sm bg-navy-rail/80 backdrop-blur-md border border-navy-rail-border font-body text-body-sm text-dark-on-surface-variant pointer-events-none">
+                <span class="material-symbols-outlined text-[14px] text-cyan-glow" aria-hidden="true">touch_app</span>
+                <span>Drag to rotate · Scroll to zoom · Click a country or school pin</span>
+              </div>
+            </div>
+
+            <!-- Contextual Country / School Inspector Panel (Right Column) -->
+            <aside id="inspector-panel" aria-label="Selected Location Intelligence" class="lg:col-span-4 bg-navy-rail-elevated border-t lg:border-t-0 lg:border-l border-navy-rail-border p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+              <div id="inspector-content" class="flex flex-col gap-gutter-md">
+                <!-- Populated dynamically by JS -->
+              </div>
+
+              <!-- Compact Map Activity Timeline -->
+              <div class="pt-gutter-md border-t border-navy-rail-border">
+                <h3 class="font-label text-label-sm uppercase text-dark-on-surface-variant mb-gutter-sm" data-design-text-token="label-sm">Recent Network Activity (Demo)</h3>
+                <ul class="flex flex-col gap-gutter-sm font-body text-body-sm text-dark-on-surface-variant">
+                  <li class="flex items-center gap-gutter-xs">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-signal shrink-0"></span>
+                    <span>Transfer #TR-09 confirmed at Cebu Coastal High (35 tablets)</span>
+                  </li>
+                  <li class="flex items-center gap-gutter-xs">
+                    <span class="w-1.5 h-1.5 rounded-full bg-cyan-glow shrink-0"></span>
+                    <span>Match #RM-12 proposed: 420 Science Textbooks in Rift Valley</span>
+                  </li>
+                  <li class="flex items-center gap-gutter-xs">
+                    <span class="w-1.5 h-1.5 rounded-full bg-amber-signal shrink-0"></span>
+                    <span>Attendance alert reviewed at Nakuru Horizon Secondary</span>
+                  </li>
+                </ul>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- Accessible Searchable Country & School Directory (WCAG 2.2 AA Alternative to 3D Globe) -->
+        <section aria-label="Accessible Country and School Intelligence Directory" class="bg-light-surface border border-light-outline-variant rounded overflow-hidden">
+          <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div>
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Network Countries &amp; Schools Directory</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant text-balance" data-design-text-token="body-sm">Keyboard-accessible alternative to the 3D globe. Select any row to center the globe and open its intelligence panel.</p>
+            </div>
+            <div class="flex items-center gap-gutter-sm shrink-0">
+              <button id="tab-countries" type="button" class="px-gutter-md py-gutter-xs rounded-sm bg-light-primary text-light-on-primary font-label text-label-md shrink-0">Countries (5)</button>
+              <button id="tab-schools" type="button" class="px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container shrink-0">Schools (30)</button>
+            </div>
+          </div>
+
+          <!-- Countries Table -->
+          <div id="directory-countries-wrap" class="overflow-x-auto">
+            <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <tr>
+                    <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md text-light-on-surface-variant">Country</th>
+                    <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md text-light-on-surface-variant">Schools</th>
+                    <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md text-light-on-surface-variant">Students</th>
+                    <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md text-light-on-surface-variant">Retention Est.</th>
+                    <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md text-light-on-surface-variant">Flagged Risk</th>
+                    <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md text-light-on-surface-variant">Reusable Materials</th>
+                    <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md text-light-on-surface-variant">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="countries-table-body" class="divide-y divide-light-outline-variant"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Schools Table (hidden by default) -->
+          <div id="directory-schools-wrap" class="hidden overflow-x-auto max-h-96 overflow-y-auto">
+            <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-light-surface-container-low border-b border-light-outline-variant sticky top-0">
+                  <tr>
+                    <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md text-light-on-surface-variant">School Name</th>
+                    <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md text-light-on-surface-variant">Location</th>
+                    <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md text-light-on-surface-variant">Students</th>
+                    <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md text-light-on-surface-variant">Attendance</th>
+                    <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md text-light-on-surface-variant">Risk Level</th>
+                    <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md text-light-on-surface-variant">Surplus / Shortage</th>
+                    <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md text-light-on-surface-variant">Inspect</th>
+                  </tr>
+                </thead>
+                <tbody id="schools-table-body" class="divide-y divide-light-outline-variant"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. SYNTHETIC DEMONSTRATION DATASET (5 Countries, 10 Regions, 30 Schools)
+    // =========================================================================
+    const COUNTRIES = [
+      {
+        code: 'KE', name: 'Kenya', lat: 0.02, lon: 37.9,
+        schoolsCount: 6, studentsMonitored: 11420, retentionEst: 92.4, flaggedCount: 486,
+        resourceAvailability: 74, activeRequests: 5, reusableMaterials: 3420,
+        activeInterventions: 4, sustainabilityCoverage: 68, attendanceRate: 88.2, performanceIndex: 76,
+        shortagesCount: 3, riskScore: 0.72
+      },
+      {
+        code: 'CO', name: 'Colombia', lat: 4.57, lon: -74.29,
+        schoolsCount: 6, studentsMonitored: 9640, retentionEst: 94.1, flaggedCount: 342,
+        resourceAvailability: 81, activeRequests: 4, reusableMaterials: 2890,
+        activeInterventions: 3, sustainabilityCoverage: 74, attendanceRate: 90.5, performanceIndex: 81,
+        shortagesCount: 2, riskScore: 0.54
+      },
+      {
+        code: 'IN', name: 'India', lat: 20.59, lon: 78.96,
+        schoolsCount: 6, studentsMonitored: 14280, retentionEst: 91.8, flaggedCount: 590,
+        resourceAvailability: 69, activeRequests: 6, reusableMaterials: 4180,
+        activeInterventions: 4, sustainabilityCoverage: 71, attendanceRate: 86.9, performanceIndex: 78,
+        shortagesCount: 4, riskScore: 0.78
+      },
+      {
+        code: 'PH', name: 'Philippines', lat: 12.87, lon: 121.77,
+        schoolsCount: 6, studentsMonitored: 7940, retentionEst: 93.6, flaggedCount: 284,
+        resourceAvailability: 77, activeRequests: 3, reusableMaterials: 2310,
+        activeInterventions: 3, sustainabilityCoverage: 79, attendanceRate: 89.4, performanceIndex: 80,
+        shortagesCount: 2, riskScore: 0.49
+      },
+      {
+        code: 'PL', name: 'Poland', lat: 51.91, lon: 19.14,
+        schoolsCount: 6, studentsMonitored: 5640, retentionEst: 97.2, flaggedCount: 140,
+        resourceAvailability: 92, activeRequests: 2, reusableMaterials: 1880,
+        activeInterventions: 1, sustainabilityCoverage: 86, attendanceRate: 95.1, performanceIndex: 89,
+        shortagesCount: 1, riskScore: 0.24
+      }
+    ];
+
+    const SCHOOLS = [
+      // Kenya (6)
+      { id: 'SCH-KE-01', name: 'Nakuru Horizon Secondary', country: 'KE', region: 'Rift Valley', lat: -0.30, lon: 36.08, students: 2140, attendance: 84.2, risk: 'high', materials: 640, shortages: '180 Science Textbooks', interventions: 2 },
+      { id: 'SCH-KE-02', name: 'Valley View Primary', country: 'KE', region: 'Rift Valley', lat: -0.51, lon: 35.27, students: 1680, attendance: 86.5, risk: 'high', materials: 210, shortages: '420 Science Textbooks', interventions: 1 },
+      { id: 'SCH-KE-03', name: 'St. Jude Secondary', country: 'KE', region: 'Nairobi Metro', lat: -1.29, lon: 36.82, students: 2450, attendance: 93.1, risk: 'low', materials: 1120, shortages: 'None reported', interventions: 0 },
+      { id: 'SCH-KE-04', name: 'Eldoret STEM Academy', country: 'KE', region: 'Rift Valley', lat: 0.51, lon: 35.26, students: 1890, attendance: 89.4, risk: 'medium', materials: 510, shortages: '24 Lab Microscopes', interventions: 1 },
+      { id: 'SCH-KE-05', name: 'Kisumu Lakeside High', country: 'KE', region: 'Nairobi Metro', lat: -0.09, lon: 34.76, students: 1720, attendance: 87.8, risk: 'medium', materials: 480, shortages: '30 Tablets', interventions: 0 },
+      { id: 'SCH-KE-06', name: 'Thika Ridge Technical', country: 'KE', region: 'Nairobi Metro', lat: -1.03, lon: 37.07, students: 1540, attendance: 90.2, risk: 'low', materials: 460, shortages: 'None reported', interventions: 0 },
+      // Colombia (6)
+      { id: 'SCH-CO-01', name: 'Andes Valley School', country: 'CO', region: 'Antioquia', lat: 6.24, lon: -75.58, students: 1820, attendance: 86.1, risk: 'high', materials: 310, shortages: '120 Math Workbooks', interventions: 1 },
+      { id: 'SCH-CO-02', name: 'Bogotá Norte Instituto', country: 'CO', region: 'Cundinamarca', lat: 4.71, lon: -74.07, students: 2190, attendance: 93.8, risk: 'low', materials: 890, shortages: 'None reported', interventions: 0 },
+      { id: 'SCH-CO-03', name: 'Medellín Innovación Colegio', country: 'CO', region: 'Antioquia', lat: 6.17, lon: -75.61, students: 1640, attendance: 91.2, risk: 'medium', materials: 620, shortages: '15 Projectors', interventions: 1 },
+      { id: 'SCH-CO-04', name: 'Soacha Esperanza Primary', country: 'CO', region: 'Cundinamarca', lat: 4.58, lon: -74.21, students: 1490, attendance: 85.4, risk: 'high', materials: 190, shortages: '260 Exercise Books', interventions: 1 },
+      { id: 'SCH-CO-05', name: 'Rionegro Sierra Secondary', country: 'CO', region: 'Antioquia', lat: 6.15, lon: -75.37, students: 1280, attendance: 92.6, risk: 'low', materials: 490, shortages: 'None reported', interventions: 0 },
+      { id: 'SCH-CO-06', name: 'Chía Green Campus', country: 'CO', region: 'Cundinamarca', lat: 4.86, lon: -74.05, students: 1220, attendance: 94.0, risk: 'low', materials: 390, shortages: 'None reported', interventions: 0 },
+      // India (6)
+      { id: 'SCH-IN-01', name: 'Jaipur Heritage Vidyalaya', country: 'IN', region: 'Rajasthan', lat: 26.91, lon: 75.78, students: 2840, attendance: 83.7, risk: 'high', materials: 720, shortages: '40 Desktop PCs', interventions: 2 },
+      { id: 'SCH-IN-02', name: 'Pune Civic Secondary', country: 'IN', region: 'Maharashtra', lat: 18.52, lon: 73.85, students: 2610, attendance: 91.5, risk: 'medium', materials: 1080, shortages: 'None reported', interventions: 1 },
+      { id: 'SCH-IN-03', name: 'Udaipur Lakeview School', country: 'IN', region: 'Rajasthan', lat: 24.58, lon: 73.71, students: 2120, attendance: 84.9, risk: 'high', materials: 340, shortages: '310 Hindi/STEM Kits', interventions: 1 },
+      { id: 'SCH-IN-04', name: 'Nashik Progressive High', country: 'IN', region: 'Maharashtra', lat: 19.99, lon: 73.78, students: 2340, attendance: 89.2, risk: 'medium', materials: 690, shortages: '22 Chemistry Kits', interventions: 0 },
+      { id: 'SCH-IN-05', name: 'Jodhpur Desert Academy', country: 'IN', region: 'Rajasthan', lat: 26.23, lon: 73.02, students: 1980, attendance: 82.8, risk: 'high', materials: 290, shortages: '85 Solar Tablets', interventions: 0 },
+      { id: 'SCH-IN-06', name: 'Nagpur Central Model', country: 'IN', region: 'Maharashtra', lat: 21.14, lon: 79.08, students: 2390, attendance: 90.4, risk: 'low', materials: 1060, shortages: 'None reported', interventions: 0 },
+      // Philippines (6)
+      { id: 'SCH-PH-01', name: 'Cebu Coastal High School', country: 'PH', region: 'Central Visayas', lat: 10.31, lon: 123.88, students: 1580, attendance: 88.6, risk: 'medium', materials: 540, shortages: 'None reported', interventions: 1 },
+      { id: 'SCH-PH-02', name: 'Manila Bay Science High', country: 'PH', region: 'Metro Manila', lat: 14.59, lon: 120.98, students: 1740, attendance: 93.4, risk: 'low', materials: 760, shortages: 'None reported', interventions: 0 },
+      { id: 'SCH-PH-03', name: 'Bohol Island Integrated', country: 'PH', region: 'Central Visayas', lat: 9.85, lon: 124.14, students: 1120, attendance: 85.1, risk: 'high', materials: 210, shortages: '150 Reading Modules', interventions: 1 },
+      { id: 'SCH-PH-04', name: 'Quezon City Polytechnic', country: 'PH', region: 'Metro Manila', lat: 14.67, lon: 121.04, students: 1490, attendance: 91.0, risk: 'low', materials: 420, shortages: 'None reported', interventions: 0 },
+      { id: 'SCH-PH-05', name: 'Dumaguete Marine School', country: 'PH', region: 'Central Visayas', lat: 9.30, lon: 123.30, students: 980, attendance: 87.9, risk: 'medium', materials: 190, shortages: '18 Projectors', interventions: 1 },
+      { id: 'SCH-PH-06', name: 'Pasig River Academy', country: 'PH', region: 'Metro Manila', lat: 14.57, lon: 121.08, students: 1030, attendance: 90.7, risk: 'low', materials: 190, shortages: 'None reported', interventions: 0 },
+      // Poland (6)
+      { id: 'SCH-PL-01', name: 'Warsaw Vistula Lyceum', country: 'PL', region: 'Masovia', lat: 52.22, lon: 21.01, students: 1120, attendance: 96.2, risk: 'low', materials: 480, shortages: 'None reported', interventions: 0 },
+      { id: 'SCH-PL-02', name: 'Kraków Jagiellon Tech', country: 'PL', region: 'Lesser Poland', lat: 50.06, lon: 19.94, students: 980, attendance: 95.4, risk: 'low', materials: 410, shortages: 'None reported', interventions: 0 },
+      { id: 'SCH-PL-03', name: 'Radom Regional School', country: 'PL', region: 'Masovia', lat: 51.40, lon: 21.14, students: 890, attendance: 93.1, risk: 'medium', materials: 290, shortages: '12 Laptops', interventions: 1 },
+      { id: 'SCH-PL-04', name: 'Tarnów Civic Gymnasium', country: 'PL', region: 'Lesser Poland', lat: 50.01, lon: 20.98, students: 840, attendance: 94.8, risk: 'low', materials: 260, shortages: 'None reported', interventions: 0 },
+      { id: 'SCH-PL-05', name: 'Płock Eco-Secondary', country: 'PL', region: 'Masovia', lat: 52.54, lon: 19.70, students: 920, attendance: 95.8, risk: 'low', materials: 240, shortages: 'None reported', interventions: 0 },
+      { id: 'SCH-PL-06', name: 'Nowy Sącz Mountain High', country: 'PL', region: 'Lesser Poland', lat: 49.62, lon: 20.69, students: 890, attendance: 95.3, risk: 'low', materials: 200, shortages: 'None reported', interventions: 0 }
+    ];
+
+    const LAYER_META = {
+      dropout_risk: {
+        title: 'Student Dropout Risk',
+        legend: [
+          { color: 'bg-crimson-signal', label: 'High (>15%)' },
+          { color: 'bg-amber-signal', label: 'Medium (8–15%)' },
+          { color: 'bg-emerald-signal', label: 'Low (<8%)' }
+        ]
+      },
+      attendance: {
+        title: 'School Attendance Rate',
+        legend: [
+          { color: 'bg-emerald-signal', label: 'Strong (>92%)' },
+          { color: 'bg-cyan-glow', label: 'Moderate (86–92%)' },
+          { color: 'bg-amber-signal', label: 'Declining (<86%)' }
+        ]
+      },
+      performance: {
+        title: 'Educational Performance',
+        legend: [
+          { color: 'bg-emerald-signal', label: 'High Index (>82)' },
+          { color: 'bg-cyan-glow', label: 'On Track (75–82)' },
+          { color: 'bg-amber-signal', label: 'Support Needed (<75)' }
+        ]
+      },
+      resource_availability: {
+        title: 'School Resource Availability',
+        legend: [
+          { color: 'bg-cyan-glow', label: 'Well Stocked (>80%)' },
+          { color: 'bg-amber-signal', label: 'Constrained (65–80%)' },
+          { color: 'bg-crimson-signal', label: 'Critical (<65%)' }
+        ]
+      },
+      reusable_materials: {
+        title: 'Reusable Educational Materials',
+        legend: [
+          { color: 'bg-cyan-glow', label: 'Surplus Hub (>600 items)' },
+          { color: 'bg-emerald-signal', label: 'Available (250–600)' },
+          { color: 'bg-amber-signal', label: 'Low Stock (<250)' }
+        ]
+      },
+      resource_shortages: {
+        title: 'Active Resource Shortages',
+        legend: [
+          { color: 'bg-crimson-signal', label: 'Urgent Shortage' },
+          { color: 'bg-amber-signal', label: 'Partial Shortage' },
+          { color: 'bg-emerald-signal', label: 'Balanced' }
+        ]
+      },
+      intervention_coverage: {
+        title: 'Intervention Coverage',
+        legend: [
+          { color: 'bg-cyan-glow', label: 'Active Cases (2+)' },
+          { color: 'bg-emerald-signal', label: '1 Active Case' },
+          { color: 'bg-dark-outline', label: 'Monitoring Only' }
+        ]
+      },
+      sustainability_coverage: {
+        title: 'Sustainability Education Coverage',
+        legend: [
+          { color: 'bg-emerald-signal', label: 'High (>75%)' },
+          { color: 'bg-cyan-glow', label: 'Developing (60–75%)' }
+        ]
+      }
+    };
+
+    let currentLayer = 'dropout_risk';
+    let selectedCountry = COUNTRIES[0];
+    let selectedSchool = null;
+    let isAutoRotating = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // =========================================================================
+    // 2. PROCEDURAL WORLD MAP TEXTURE (Detailed Continents & Country Borders)
+    // =========================================================================
+    function createWorldTexture() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 2048;
+      canvas.height = 1024;
+      const ctx = canvas.getContext('2d');
+
+      // Deep ocean gradient
+      ctx.fillStyle = '#071326';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Subtle lat/lon graticule
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.08)';
+      ctx.lineWidth = 1;
+      for (let lon = -180; lon <= 180; lon += 15) {
+        const x = ((lon + 180) / 360) * canvas.width;
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, canvas.height);
+        ctx.stroke();
+      }
+      for (let lat = -75; lat <= 75; lat += 15) {
+        const y = ((90 - lat) / 180) * canvas.height;
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(canvas.width, y);
+        ctx.stroke();
+      }
+
+      function drawPoly(coords, fill, stroke) {
+        ctx.beginPath();
+        coords.forEach(([lon, lat], i) => {
+          const x = ((lon + 180) / 360) * canvas.width;
+          const y = ((90 - lat) / 180) * canvas.height;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.closePath();
+        if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+        if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1.5; ctx.stroke(); }
+      }
+
+      const landFill = '#132642';
+      const landStroke = '#2A4D7A';
+
+      // North America
+      drawPoly([[-168,65],[-160,71],[-140,70],[-125,71],[-110,73],[-95,74],[-80,70],[-64,63],[-55,52],[-65,44],[-75,35],[-81,25],[-83,30],[-90,29],[-97,26],[-96,19],[-88,16],[-83,10],[-78,8],[-85,11],[-93,15],[-105,20],[-112,28],[-117,32],[-124,42],[-125,49],[-136,58],[-152,60],[-162,55],[-166,60]], landFill, landStroke);
+      // Greenland
+      drawPoly([[-52,60],[-42,60],[-22,70],[-18,81],[-45,83],[-68,77],[-58,68]], landFill, landStroke);
+      // South America
+      drawPoly([[-78,9],[-72,12],[-62,10],[-50,2],[-35,-6],[-38,-14],[-42,-23],[-52,-33],[-62,-41],[-68,-54],[-74,-52],[-73,-40],[-71,-30],[-70,-18],[-77,-12],[-81,-5],[-79,2]], landFill, landStroke);
+      // Europe
+      drawPoly([[-9,37],[-9,43],[-2,43],[3,43],[7,44],[12,44],[15,38],[18,40],[23,37],[26,41],[29,41],[28,45],[32,46],[39,47],[45,44],[40,55],[30,60],[28,70],[18,69],[10,64],[5,60],[8,54],[4,52],[-5,48],[-9,43]], landFill, landStroke);
+      // UK & Ireland
+      drawPoly([[-6,50],[1,51],[1,53],[-2,58],[-6,58],[-5,53]], landFill, landStroke);
+      // Africa
+      drawPoly([[-17,15],[-13,28],[-6,36],[10,37],[12,33],[25,32],[32,31],[39,20],[43,12],[51,12],[49,4],[41,-2],[40,-11],[35,-24],[28,-33],[18,-34],[14,-22],[12,-12],[9,4],[2,6],[-8,5],[-15,11]], landFill, landStroke);
+      // Madagascar
+      drawPoly([[44,-25],[47,-25],[50,-15],[49,-12],[45,-16]], landFill, landStroke);
+      // Asia
+      drawPoly([[28,41],[40,42],[48,40],[54,37],[50,29],[56,26],[60,22],[67,25],[72,20],[77,8],[81,16],[88,22],[92,21],[98,16],[100,13],[104,2],[104,10],[109,12],[108,21],[117,24],[121,31],[120,38],[126,35],[129,35],[131,43],[140,47],[142,54],[156,51],[162,60],[175,66],[165,70],[135,71],[105,76],[75,73],[60,69],[55,55],[45,48],[39,47]], landFill, landStroke);
+      // India & Sri Lanka highlight detail
+      drawPoly([[68,24],[77,28],[88,22],[80,12],[77,8],[72,19]], '#183054', '#386299');
+      // Indonesia / Maritime SE Asia
+      drawPoly([[96,5],[105,-5],[114,-8],[108,-6],[99,1]], landFill, landStroke);
+      drawPoly([[110,1],[118,5],[116,-3],[110,-3]], landFill, landStroke);
+      // Philippines
+      drawPoly([[120,18],[123,14],[126,7],[122,6],[120,14]], '#183054', '#386299');
+      // Japan
+      drawPoly([[130,32],[136,34],[141,38],[145,44],[140,42],[136,36]], landFill, landStroke);
+      // Australia
+      drawPoly([[114,-22],[122,-17],[131,-12],[136,-12],[142,-11],[146,-18],[153,-27],[150,-37],[140,-38],[131,-32],[115,-34],[114,-28]], landFill, landStroke);
+      // New Zealand
+      drawPoly([[167,-46],[173,-41],[178,-37],[174,-43]], landFill, landStroke);
+
+      // Subtle country boundary lines across monitored regions
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.22)';
+      ctx.lineWidth = 1;
+      // Kenya border approx
+      drawPoly([[34,4],[41,4],[41,-1],[39,-4],[34,-1]], null, 'rgba(6, 182, 212, 0.45)');
+      // Colombia border approx
+      drawPoly([[-79,2],[-75,11],[-71,12],[-67,4],[-70,-4],[-76,0]], null, 'rgba(6, 182, 212, 0.45)');
+      // Poland border approx
+      drawPoly([[14,54],[19,54],[24,52],[23,49],[17,50],[14,51]], null, 'rgba(6, 182, 212, 0.45)');
+
+      return new THREE.CanvasTexture(canvas);
+    }
+
+    // =========================================================================
+    // 3. THREE.JS INTERACTIVE 3D GLOBE
+    // =========================================================================
+    const globeContainer = document.getElementById('globe-container');
+    const globeCanvas = document.getElementById('globe-canvas');
+    const webglFallback = document.getElementById('webgl-fallback');
+
+    let scene, camera, renderer, globeGroup, markersGroup, arcsGroup;
+    let markerMeshes = [];
+    let targetRotX = 0.25, targetRotY = -0.65;
+    let currentRotX = 0.25, currentRotY = -0.65;
+    let targetZoom = 2.75, currentZoom = 2.75;
+    let isDragging = false, prevX = 0, prevY = 0, dragDistance = 0;
+
+    function latLonToVec3(lat, lon, radius) {
+      const phi = (90 - lat) * (Math.PI / 180);
+      const theta = (lon + 180) * (Math.PI / 180);
+      return new THREE.Vector3(
+        -radius * Math.sin(phi) * Math.cos(theta),
+        radius * Math.cos(phi),
+        radius * Math.sin(phi) * Math.sin(theta)
+      );
+    }
+
+    function getMarkerColor(school, layer) {
+      switch (layer) {
+        case 'dropout_risk':
+          return school.risk === 'high' ? 0xef4444 : school.risk === 'medium' ? 0xf59e0b : 0x10b981;
+        case 'attendance':
+          return school.attendance > 92 ? 0x10b981 : school.attendance >= 86 ? 0x06b6d4 : 0xf59e0b;
+        case 'resource_shortages':
+          return school.shortages === 'None reported' ? 0x10b981 : school.risk === 'high' ? 0xef4444 : 0xf59e0b;
+        case 'reusable_materials':
+          return school.materials > 600 ? 0x06b6d4 : school.materials >= 250 ? 0x10b981 : 0xf59e0b;
+        case 'intervention_coverage':
+          return school.interventions >= 2 ? 0x06b6d4 : school.interventions === 1 ? 0x10b981 : 0x64748b;
+        default:
+          return 0x06b6d4;
+      }
+    }
+
+    function rebuildMarkers() {
+      if (!markersGroup) return;
+      while (markersGroup.children.length > 0) {
+        markersGroup.remove(markersGroup.children[0]);
+      }
+      markerMeshes = [];
+
+      const cFilter = document.getElementById('country-filter').value;
+      const rFilter = document.getElementById('risk-filter').value;
+
+      // Country anchor rings
+      COUNTRIES.forEach(c => {
+        if (cFilter !== 'all' && c.code !== cFilter) return;
+        const pos = latLonToVec3(c.lat, c.lon, 1.012);
+        const ringGeo = new THREE.RingGeometry(0.028, 0.042, 32);
+        const ringMat = new THREE.MeshBasicMaterial({ color: 0x06b6d4, side: THREE.DoubleSide, transparent: true, opacity: 0.85 });
+        const ring = new THREE.Mesh(ringGeo, ringMat);
+        ring.position.copy(pos);
+        ring.lookAt(pos.clone().multiplyScalar(2));
+        ring.userData = { type: 'country', data: c };
+        markersGroup.add(ring);
+        markerMeshes.push(ring);
+      });
+
+      // 30 School pins
+      SCHOOLS.forEach(s => {
+        if (cFilter !== 'all' && s.country !== cFilter) return;
+        if (rFilter === 'high' && s.risk !== 'high') return;
+        if (rFilter === 'medium' && s.risk === 'low') return;
+
+        const pos = latLonToVec3(s.lat, s.lon, 1.018);
+        const pinGeo = new THREE.SphereGeometry(0.015, 14, 14);
+        const pinMat = new THREE.MeshBasicMaterial({ color: getMarkerColor(s, currentLayer) });
+        const pin = new THREE.Mesh(pinGeo, pinMat);
+        pin.position.copy(pos);
+        pin.userData = { type: 'school', data: s };
+        markersGroup.add(pin);
+        markerMeshes.push(pin);
+      });
+    }
+
+    function initGlobe() {
+      if (typeof THREE === 'undefined') {
+        webglFallback.classList.remove('hidden');
+        return;
+      }
+      try {
+        const w = globeContainer.clientWidth || 720;
+        const h = globeContainer.clientHeight || 520;
+
+        scene = new THREE.Scene();
+        camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 100);
+        camera.position.z = currentZoom;
+
+        renderer = new THREE.WebGLRenderer({ canvas: globeCanvas, antialias: true, alpha: true });
+        renderer.setSize(w, h);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+        // Subtle starfield
+        const starGeo = new THREE.BufferGeometry();
+        const starVerts = [];
+        for (let i = 0; i < 450; i++) {
+          starVerts.push((Math.random() - 0.5) * 18, (Math.random() - 0.5) * 18, (Math.random() - 0.5) * 18);
+        }
+        starGeo.setAttribute('position', new THREE.Float32BufferAttribute(starVerts, 3));
+        scene.add(new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0x64748b, size: 0.025 })));
+
+        // Lighting (Day/Night terminator feel)
+        scene.add(new THREE.AmbientLight(0x94a3b8, 0.85));
+        const sunLight = new THREE.DirectionalLight(0xe0f2fe, 1.35);
+        sunLight.position.set(4, 2.5, 4);
+        scene.add(sunLight);
+
+        globeGroup = new THREE.Group();
+        scene.add(globeGroup);
+
+        // Earth Sphere
+        const earthGeo = new THREE.SphereGeometry(1, 64, 64);
+        const earthMat = new THREE.MeshPhongMaterial({
+          map: createWorldTexture(),
+          specular: new THREE.Color(0x1e3a5f),
+          shininess: 14
+        });
+        globeGroup.add(new THREE.Mesh(earthGeo, earthMat));
+
+        // Atmospheric Fresnel Glow
+        const atmosGeo = new THREE.SphereGeometry(1.06, 64, 64);
+        const atmosMat = new THREE.ShaderMaterial({
+          vertexShader: `
+            varying vec3 vNormal;
+            void main() {
+              vNormal = normalize(normalMatrix * normal);
+              gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+            }
+          `,
+          fragmentShader: `
+            varying vec3 vNormal;
+            void main() {
+              float intensity = pow(0.62 - dot(vNormal, vec3(0.0, 0.0, 1.0)), 3.0);
+              gl_FragColor = vec4(0.024, 0.714, 0.831, 1.0) * intensity * 0.65;
+            }
+          `,
+          blending: THREE.AdditiveBlending,
+          side: THREE.BackSide,
+          transparent: true
+        });
+        globeGroup.add(new THREE.Mesh(atmosGeo, atmosMat));
+
+        // Markers & Redistribution Arcs
+        markersGroup = new THREE.Group();
+        globeGroup.add(markersGroup);
+        arcsGroup = new THREE.Group();
+        globeGroup.add(arcsGroup);
+
+        // Add 3 sample redistribution arcs
+        const arcPairs = [
+          [latLonToVec3(-1.29, 36.82, 1.01), latLonToVec3(-0.51, 35.27, 1.01)],
+          [latLonToVec3(18.52, 73.85, 1.01), latLonToVec3(26.91, 75.78, 1.01)],
+          [latLonToVec3(52.22, 21.01, 1.01), latLonToVec3(10.31, 123.88, 1.01)]
+        ];
+        arcPairs.forEach(([start, end]) => {
+          const mid = start.clone().add(end).multiplyScalar(0.5).normalize().multiplyScalar(1.22);
+          const curve = new THREE.QuadraticBezierCurve3(start, mid, end);
+          const arcGeo = new THREE.BufferGeometry().setFromPoints(curve.getPoints(36));
+          const arcMat = new THREE.LineBasicMaterial({ color: 0x06b6d4, transparent: true, opacity: 0.65 });
+          arcsGroup.add(new THREE.Line(arcGeo, arcMat));
+        });
+
+        rebuildMarkers();
+
+        // Pointer & Raycast Interaction
+        const raycaster = new THREE.Raycaster();
+        const pointer = new THREE.Vector2();
+
+        globeCanvas.addEventListener('pointerdown', (e) => {
+          isDragging = true;
+          prevX = e.clientX;
+          prevY = e.clientY;
+          dragDistance = 0;
+        });
+
+        window.addEventListener('pointermove', (e) => {
+          if (!isDragging) return;
+          const dx = e.clientX - prevX;
+          const dy = e.clientY - prevY;
+          dragDistance += Math.abs(dx) + Math.abs(dy);
+          targetRotY += dx * 0.0055;
+          targetRotX = Math.max(-1.1, Math.min(1.1, targetRotX + dy * 0.0055));
+          prevX = e.clientX;
+          prevY = e.clientY;
+        });
+
+        window.addEventListener('pointerup', (e) => {
+          if (!isDragging) return;
+          isDragging = false;
+          if (dragDistance < 6) {
+            const rect = globeCanvas.getBoundingClientRect();
+            pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+            pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+            raycaster.setFromCamera(pointer, camera);
+            const hits = raycaster.intersectObjects(markerMeshes, false);
+            if (hits.length > 0) {
+              const hit = hits[0].object.userData;
+              if (hit.type === 'country') selectCountry(hit.data);
+              else if (hit.type === 'school') selectSchool(hit.data);
+            }
+          }
+        });
+
+        globeCanvas.addEventListener('wheel', (e) => {
+          e.preventDefault();
+          targetZoom = Math.max(1.75, Math.min(4.2, targetZoom + e.deltaY * 0.0015));
+        }, { passive: false });
+
+        // Keyboard controls for Globe Accessibility
+        globeContainer.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowLeft') { targetRotY -= 0.12; e.preventDefault(); }
+          else if (e.key === 'ArrowRight') { targetRotY += 0.12; e.preventDefault(); }
+          else if (e.key === 'ArrowUp') { targetRotX = Math.max(-1.1, targetRotX - 0.1); e.preventDefault(); }
+          else if (e.key === 'ArrowDown') { targetRotX = Math.min(1.1, targetRotX + 0.1); e.preventDefault(); }
+          else if (e.key === '+' || e.key === '=') { targetZoom = Math.max(1.75, targetZoom - 0.2); }
+          else if (e.key === '-') { targetZoom = Math.min(4.2, targetZoom + 0.2); }
+        });
+
+        window.addEventListener('resize', () => {
+          const nw = globeContainer.clientWidth;
+          const nh = globeContainer.clientHeight;
+          if (nw && nh) {
+            camera.aspect = nw / nh;
+            camera.updateProjectionMatrix();
+            renderer.setSize(nw, nh);
+          }
+        });
+
+        function animate() {
+          requestAnimationFrame(animate);
+          if (isAutoRotating && !isDragging) {
+            targetRotY += 0.0012;
+          }
+          currentRotX += (targetRotX - currentRotX) * 0.08;
+          currentRotY += (targetRotY - currentRotY) * 0.08;
+          currentZoom += (targetZoom - currentZoom) * 0.1;
+
+          globeGroup.rotation.x = currentRotX;
+          globeGroup.rotation.y = currentRotY;
+          camera.position.z = currentZoom;
+          renderer.render(scene, camera);
+        }
+        animate();
+      } catch (err) {
+        webglFallback.classList.remove('hidden');
+      }
+    }
+
+    function focusLatLon(lat, lon) {
+      targetRotX = (lat * Math.PI) / 180;
+      targetRotY = -((lon + 90) * Math.PI) / 180;
+      targetZoom = 2.35;
+    }
+
+    // =========================================================================
+    // 4. CONTEXTUAL INSPECTOR & ACCESSIBLE DIRECTORY RENDERING
+    // =========================================================================
+    function selectCountry(c) {
+      selectedCountry = c;
+      selectedSchool = null;
+      focusLatLon(c.lat, c.lon);
+      renderInspector();
+    }
+
+    function selectSchool(s) {
+      selectedSchool = s;
+      focusLatLon(s.lat, s.lon);
+      renderInspector();
+    }
+
+    function renderInspector() {
+      const container = document.getElementById('inspector-content');
+      if (selectedSchool) {
+        const s = selectedSchool;
+        const riskClass = s.risk === 'high' ? 'bg-light-error-container text-light-on-error-container' : s.risk === 'medium' ? 'bg-light-warning-container text-light-on-warning-container' : 'bg-light-tertiary-container text-light-on-tertiary-container';
+        container.innerHTML = `
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <span class="font-mono text-mono-sm text-cyan-glow">${s.id} · School Pin</span>
+              <h2 class="font-headline text-headline-md text-dark-on-surface mt-0.5">${s.name}</h2>
+              <p class="font-body text-body-sm text-dark-on-surface-variant">${s.region}, ${s.country}</p>
+            </div>
+            <button id="back-to-country-btn" type="button" class="px-gutter-sm py-1 rounded-sm bg-navy-rail border border-navy-rail-border font-label text-label-sm text-dark-on-surface hover:border-cyan-glow">Country</button>
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div class="bg-navy-rail border border-navy-rail-border rounded-sm p-gutter-md">
+              <p class="font-label text-label-sm text-dark-on-surface-variant">Student Population</p>
+              <p class="font-headline text-headline-md text-dark-on-surface tabular-nums mt-0.5">${s.students.toLocaleString()}</p>
+            </div>
+            <div class="bg-navy-rail border border-navy-rail-border rounded-sm p-gutter-md">
+              <p class="font-label text-label-sm text-dark-on-surface-variant">Attendance Rate</p>
+              <p class="font-headline text-headline-md text-cyan-glow tabular-nums mt-0.5">${s.attendance}%</p>
+            </div>
+            <div class="bg-navy-rail border border-navy-rail-border rounded-sm p-gutter-md">
+              <p class="font-label text-label-sm text-dark-on-surface-variant">Reusable Materials</p>
+              <p class="font-headline text-headline-md text-dark-on-surface tabular-nums mt-0.5">${s.materials}</p>
+            </div>
+            <div class="bg-navy-rail border border-navy-rail-border rounded-sm p-gutter-md">
+              <p class="font-label text-label-sm text-dark-on-surface-variant">Active Interventions</p>
+              <p class="font-headline text-headline-md text-dark-on-surface tabular-nums mt-0.5">${s.interventions}</p>
+            </div>
+          </div>
+          <div class="bg-navy-rail border border-navy-rail-border rounded-sm p-gutter-md flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-dark-on-surface-variant">Risk Distribution</span>
+              <span class="px-gutter-sm py-0.5 rounded-xs font-label text-label-sm uppercase ${riskClass}">${s.risk} risk</span>
+            </div>
+            <p class="font-body text-body-sm text-dark-on-surface">Shortages: <span class="text-amber-signal">${s.shortages}</span></p>
+          </div>
+        `;
+        document.getElementById('back-to-country-btn').addEventListener('click', () => {
+          const parent = COUNTRIES.find(c => c.code === s.country) || COUNTRIES[0];
+          selectCountry(parent);
+        });
+        return;
+      }
+
+      const c = selectedCountry;
+      container.innerHTML = `
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <div>
+            <span class="font-mono text-mono-sm text-cyan-glow">COUNTRY TELEMETRY · DEMO</span>
+            <h2 class="font-headline text-headline-lg text-dark-on-surface mt-0.5">${c.name}</h2>
+          </div>
+          <span class="px-gutter-sm py-0.5 rounded-xs bg-cyan-glow/15 border border-cyan-glow/30 font-mono text-mono-sm text-cyan-glow">${c.schoolsCount} Schools</span>
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="bg-navy-rail border border-navy-rail-border rounded-sm p-gutter-md">
+            <p class="font-label text-label-sm text-dark-on-surface-variant">Students Monitored</p>
+            <p class="font-headline text-headline-md text-dark-on-surface tabular-nums mt-0.5">${c.studentsMonitored.toLocaleString()}</p>
+          </div>
+          <div class="bg-navy-rail border border-navy-rail-border rounded-sm p-gutter-md">
+            <p class="font-label text-label-sm text-dark-on-surface-variant">Est. Retention</p>
+            <p class="font-headline text-headline-md text-emerald-signal tabular-nums mt-0.5">${c.retentionEst}%</p>
+          </div>
+          <div class="bg-navy-rail border border-navy-rail-border rounded-sm p-gutter-md">
+            <p class="font-label text-label-sm text-dark-on-surface-variant">Flagged for Review</p>
+            <p class="font-headline text-headline-md text-amber-signal tabular-nums mt-0.5">${c.flaggedCount}</p>
+          </div>
+          <div class="bg-navy-rail border border-navy-rail-border rounded-sm p-gutter-md">
+            <p class="font-label text-label-sm text-dark-on-surface-variant">Reusable Materials</p>
+            <p class="font-headline text-headline-md text-cyan-glow tabular-nums mt-0.5">${c.reusableMaterials.toLocaleString()}</p>
+          </div>
+        </div>
+        <dl class="bg-navy-rail border border-navy-rail-border rounded-sm p-gutter-md flex flex-col gap-gutter-xs font-body text-body-sm">
+          <div class="flex justify-between"><dt class="text-dark-on-surface-variant">Resource availability</dt><dd class="text-dark-on-surface tabular-nums">${c.resourceAvailability}%</dd></div>
+          <div class="flex justify-between"><dt class="text-dark-on-surface-variant">Active resource requests</dt><dd class="text-dark-on-surface tabular-nums">${c.activeRequests}</dd></div>
+          <div class="flex justify-between"><dt class="text-dark-on-surface-variant">Active interventions</dt><dd class="text-dark-on-surface tabular-nums">${c.activeInterventions}</dd></div>
+          <div class="flex justify-between"><dt class="text-dark-on-surface-variant">Sustainability coverage</dt><dd class="text-emerald-signal tabular-nums">${c.sustainabilityCoverage}%</dd></div>
+        </dl>
+        <button id="explore-country-btn" type="button" class="w-full py-gutter-sm px-gutter-md rounded-sm bg-cyan-glow text-navy-rail font-label text-label-lg hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-glow">
+          Explore ${c.name} Intelligence
+        </button>
+      `;
+      document.getElementById('explore-country-btn').addEventListener('click', () => {
+        document.getElementById('tab-schools').click();
+        document.getElementById('country-filter').value = c.code;
+        renderTables();
+      });
+    }
+
+    function renderTables() {
+      const query = (document.getElementById('global-search').value || '').toLowerCase();
+      const cFilter = document.getElementById('country-filter').value;
+
+      const cBody = document.getElementById('countries-table-body');
+      cBody.innerHTML = COUNTRIES
+        .filter(c => (cFilter === 'all' || c.code === cFilter) && c.name.toLowerCase().includes(query))
+        .map(c => `
+          <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <td class="px-gutter-lg py-gutter-md font-title text-title-sm text-light-on-surface">${c.name}</td>
+            <td class="px-gutter-lg py-gutter-md font-body text-body-md text-light-on-surface tabular-nums">${c.schoolsCount}</td>
+            <td class="px-gutter-lg py-gutter-md font-body text-body-md text-light-on-surface tabular-nums">${c.studentsMonitored.toLocaleString()}</td>
+            <td class="px-gutter-lg py-gutter-md font-body text-body-md text-light-tertiary tabular-nums">${c.retentionEst}%</td>
+            <td class="px-gutter-lg py-gutter-md font-body text-body-md text-light-warning tabular-nums">${c.flaggedCount}</td>
+            <td class="px-gutter-lg py-gutter-md font-body text-body-md text-light-secondary tabular-nums">${c.reusableMaterials.toLocaleString()}</td>
+            <td class="px-gutter-lg py-gutter-md">
+              <button type="button" onclick="window.__selectCountry('${c.code}')" class="px-gutter-sm py-1 rounded-sm border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:bg-light-surface-container">Focus Globe</button>
+            </td>
+          </tr>
+        `).join('');
+
+      const sBody = document.getElementById('schools-table-body');
+      sBody.innerHTML = SCHOOLS
+        .filter(s => (cFilter === 'all' || s.country === cFilter) && (s.name.toLowerCase().includes(query) || s.region.toLowerCase().includes(query)))
+        .map(s => {
+          const badge = s.risk === 'high' ? 'bg-light-error-container text-light-on-error-container' : s.risk === 'medium' ? 'bg-light-warning-container text-light-on-warning-container' : 'bg-light-tertiary-container text-light-on-tertiary-container';
+          return `
+            <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <td class="px-gutter-lg py-gutter-md font-title text-title-sm text-light-on-surface">${s.name}</td>
+              <td class="px-gutter-lg py-gutter-md font-body text-body-sm text-light-on-surface-variant">${s.region}, ${s.country}</td>
+              <td class="px-gutter-lg py-gutter-md font-body text-body-md text-light-on-surface tabular-nums">${s.students.toLocaleString()}</td>
+              <td class="px-gutter-lg py-gutter-md font-body text-body-md text-light-on-surface tabular-nums">${s.attendance}%</td>
+              <td class="px-gutter-lg py-gutter-md"><span class="px-gutter-sm py-0.5 rounded-xs font-label text-label-sm uppercase ${badge}">${s.risk}</span></td>
+              <td class="px-gutter-lg py-gutter-md font-body text-body-sm text-light-on-surface-variant">${s.materials} avail · ${s.shortages}</td>
+              <td class="px-gutter-lg py-gutter-md">
+                <button type="button" onclick="window.__selectSchool('${s.id}')" class="px-gutter-sm py-1 rounded-sm border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:bg-light-surface-container">Inspect</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+    }
+
+    window.__selectCountry = (code) => {
+      const c = COUNTRIES.find(x => x.code === code);
+      if (c) selectCountry(c);
+    };
+    window.__selectSchool = (id) => {
+      const s = SCHOOLS.find(x => x.id === id);
+      if (s) selectSchool(s);
+    };
+
+    // =========================================================================
+    // 5. UI EVENT WIRING (Sidebar, Notifications, Layers, Tabs, Controls)
+    // =========================================================================
+    document.getElementById('layer-selector').addEventListener('change', (e) => {
+      currentLayer = e.target.value;
+      const meta = LAYER_META[currentLayer];
+      document.getElementById('legend-title').textContent = meta.title;
+      document.getElementById('legend-items').innerHTML = meta.legend
+        .map(item => `<span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full ${item.color}"></span>${item.label}</span>`)
+        .join('');
+      rebuildMarkers();
+    });
+
+    document.getElementById('country-filter').addEventListener('change', () => { rebuildMarkers(); renderTables(); });
+    document.getElementById('risk-filter').addEventListener('change', rebuildMarkers);
+    document.getElementById('global-search').addEventListener('input', renderTables);
+
+    document.getElementById('zoom-in-btn').addEventListener('click', () => { targetZoom = Math.max(1.75, targetZoom - 0.25); });
+    document.getElementById('zoom-out-btn').addEventListener('click', () => { targetZoom = Math.min(4.2, targetZoom + 0.25); });
+    document.getElementById('reset-camera-btn').addEventListener('click', () => {
+      targetRotX = 0.25; targetRotY = -0.65; targetZoom = 2.75;
+    });
+    document.getElementById('toggle-rotation-btn').addEventListener('click', () => {
+      isAutoRotating = !isAutoRotating;
+      document.getElementById('rotation-label').textContent = isAutoRotating ? 'Pause Motion' : 'Resume Motion';
+    });
+    document.getElementById('fullscreen-btn').addEventListener('click', () => {
+      const sec = document.getElementById('globe-section');
+      if (!document.fullscreenElement && sec.requestFullscreen) sec.requestFullscreen().catch(() => {});
+      else if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+    });
+    document.getElementById('focus-high-risk-btn').addEventListener('click', () => {
+      document.getElementById('risk-filter').value = 'high';
+      rebuildMarkers();
+      selectSchool(SCHOOLS[0]);
+    });
+
+    // Directory Tabs
+    const tabCountries = document.getElementById('tab-countries');
+    const tabSchools = document.getElementById('tab-schools');
+    tabCountries.addEventListener('click', () => {
+      document.getElementById('directory-countries-wrap').classList.remove('hidden');
+      document.getElementById('directory-schools-wrap').classList.add('hidden');
+      tabCountries.className = 'px-gutter-md py-gutter-xs rounded-sm bg-light-primary text-light-on-primary font-label text-label-md';
+      tabSchools.className = 'px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container';
+    });
+    tabSchools.addEventListener('click', () => {
+      document.getElementById('directory-countries-wrap').classList.add('hidden');
+      document.getElementById('directory-schools-wrap').classList.remove('hidden');
+      tabSchools.className = 'px-gutter-md py-gutter-xs rounded-sm bg-light-primary text-light-on-primary font-label text-label-md';
+      tabCountries.className = 'px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container';
+    });
+
+    // Notification Popover
+    const notifBtn = document.getElementById('notification-btn');
+    const notifPop = document.getElementById('notification-popover');
+    notifBtn.addEventListener('click', () => {
+      const isHidden = notifPop.classList.toggle('hidden');
+      notifBtn.setAttribute('aria-expanded', String(!isHidden));
+    });
+
+    // Sidebar Collapse & Mobile Drawer
+    const sidebar = document.getElementById('app-sidebar');
+    const backdrop = document.getElementById('mobile-sidebar-backdrop');
+    document.getElementById('sidebar-collapse-btn').addEventListener('click', () => {
+      sidebar.classList.toggle('w-64');
+      sidebar.classList.toggle('w-[68px]');
+      document.querySelectorAll('.sidebar-label').forEach(el => el.classList.toggle('hidden'));
+    });
+    document.getElementById('mobile-sidebar-open').addEventListener('click', () => {
+      sidebar.classList.remove('-translate-x-full');
+      backdrop.classList.remove('hidden');
+    });
+    function closeMobileSidebar() {
+      sidebar.classList.add('-translate-x-full');
+      backdrop.classList.add('hidden');
+    }
+    document.getElementById('mobile-sidebar-close').addEventListener('click', closeMobileSidebar);
+    backdrop.addEventListener('click', closeMobileSidebar);
+
+    // Initialize
+    renderInspector();
+    renderTables();
+    initGlobe();
+  </script>
+
+
+</body></html>

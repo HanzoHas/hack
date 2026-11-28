@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "Red Hat Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-cyan-glow: #06B6D4;
+  --color-emerald-signal: #10B981;
+  --color-amber-signal: #F59E0B;
+  --color-crimson-signal: #EF4444;
+
+  --color-navy-rail: #0B1526;
+  --color-navy-rail-elevated: #132038;
+  --color-navy-rail-border: #1E304F;
+
+  --color-light-primary: #131B2E;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-secondary: #006780;
+  --color-light-secondary-container: #DDF4FF;
+  --color-light-on-secondary-container: #003543;
+  --color-light-tertiary: #006C49;
+  --color-light-tertiary-container: #BEFFDB;
+  --color-light-on-tertiary-container: #002113;
+  --color-light-error: #BF0715;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #410002;
+  --color-light-warning: #904D00;
+  --color-light-warning-container: #FFDCC3;
+  --color-light-on-warning-container: #2F1500;
+
+  --color-light-background: #F6F8FB;
+  --color-light-on-background: #0B1C30;
+  --color-light-surface: #FFFFFF;
+  --color-light-surface-low: #F1F5FA;
+  --color-light-surface-container: #E8EEF6;
+  --color-light-surface-high: #DCE5F2;
+  --color-light-on-surface: #0B1C30;
+  --color-light-on-surface-variant: #454E5E;
+  --color-light-outline: #68788F;
+  --color-light-outline-variant: #CBD5E1;
+
+  --color-dark-background: #060D1A;
+  --color-dark-on-surface: #E2ECFA;
+  --color-dark-on-surface-variant: #94A3B8;
+  --color-dark-outline: #64748B;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-light-background);
+    color: var(--color-light-on-background);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

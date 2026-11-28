@@ -1,0 +1,6 @@
+{
+  "name": "LEARNFLOW — Global Education Intelligence",
+  "description": "Monitor educational vulnerabilities, resource redistribution, and intervention outcomes across a global school network.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
