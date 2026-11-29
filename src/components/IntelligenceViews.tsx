@@ -1,8 +1,6 @@
 import React, { useState } from 'react';
 import {
-  CheckCircle2,
   Plus,
-  RefreshCw,
   ArrowRight,
   Leaf,
   PackageCheck,
@@ -11,8 +9,6 @@ import {
   COUNTRIES,
   CountryCode,
   CountryRecord,
-  DATA_SOURCE_PIPELINES,
-  INITIAL_TEAM_MEMBERS,
   InterventionCaseRecord,
   LayerKey,
   MaterialInventoryItem,
@@ -25,6 +21,9 @@ import {
   SchoolRecord,
   STUDENT_COHORTS,
 } from '../data/networkData';
+import type { TeamMember } from '../data/types';
+import { DatasetUploadPanel } from './DatasetUploadPanel';
+import { EmptyDatasetState } from './EmptyDatasetState';
 import { GlobeViewport } from './GlobeViewport';
 
 interface IntelligenceViewsProps {
@@ -93,10 +92,7 @@ export const IntelligenceViews: React.FC<IntelligenceViewsProps> = ({
   const [newMilestoneCountry, setNewMilestoneCountry] = useState<CountryCode>('KE');
   const [newMilestoneDate, setNewMilestoneDate] = useState('2026-12-14');
 
-  const [syncingSourceId, setSyncingSourceId] = useState<string | null>(null);
-  const [lastSyncedMap, setLastSyncedMap] = useState<Record<string, string>>({});
-
-  const [teamMembers, setTeamMembers] = useState(INITIAL_TEAM_MEMBERS);
+  const [teamMembers, setTeamMembers] = useState<TeamMember[]>([]);
 
   const q = searchQuery.trim().toLowerCase();
 
@@ -1149,14 +1145,6 @@ export const IntelligenceViews: React.FC<IntelligenceViewsProps> = ({
 
   // 11. Data Sources
   if (activeNav === 'data-sources') {
-    const handleSync = (id: string) => {
-      setSyncingSourceId(id);
-      window.setTimeout(() => {
-        setSyncingSourceId(null);
-        setLastSyncedMap((prev) => ({ ...prev, [id]: 'Just now' }));
-      }, 650);
-    };
-
     return (
       <div className="flex flex-col gap-6">
         <header>
@@ -1167,49 +1155,15 @@ export const IntelligenceViews: React.FC<IntelligenceViewsProps> = ({
             Data Sources
           </h1>
           <p className="text-sm text-light-on-surface-variant mt-1">
-            Regional student information system (SIS) pipelines feeding anonymized synthetic demonstration metrics.
+            Dataset uploads appear here after you ingest CSVs in Settings.
           </p>
         </header>
-
-        <section className="bg-light-surface border border-light-outline-variant rounded divide-y divide-light-outline-variant">
-          {DATA_SOURCE_PIPELINES.map((src) => (
-            <div
-              key={src.id}
-              className="px-4 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
-            >
-              <div>
-                <div className="flex items-center gap-2">
-                  <p className="text-sm font-semibold text-light-on-surface">{src.name}</p>
-                  <span className="inline-flex items-center gap-1 text-[11px] font-medium text-light-tertiary">
-                    <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
-                    {src.status}
-                  </span>
-                </div>
-                <p className="text-xs text-light-on-surface-variant mt-0.5">
-                  {src.region} · {src.records} · Cadence: {src.cadence} · Last sync:{' '}
-                  {lastSyncedMap[src.id] || src.lastSync}
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => handleSync(src.id)}
-                disabled={syncingSourceId === src.id}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm border border-light-outline-variant text-xs font-medium text-light-on-surface hover:bg-light-surface-low whitespace-nowrap self-start sm:self-auto"
-              >
-                <RefreshCw
-                  className={`w-3.5 h-3.5 ${syncingSourceId === src.id ? 'animate-spin' : ''}`}
-                  aria-hidden="true"
-                />
-                <span>{syncingSourceId === src.id ? 'Syncing...' : 'Run Sync'}</span>
-              </button>
-            </div>
-          ))}
-        </section>
+        <EmptyDatasetState />
       </div>
     );
   }
 
-  // 12. Users & Permissions
+  // 12. Users & Permissions (Settings)
   return (
     <div className="flex flex-col gap-6">
       <header>
@@ -1220,84 +1174,90 @@ export const IntelligenceViews: React.FC<IntelligenceViewsProps> = ({
           Users &amp; Permissions
         </h1>
         <p className="text-sm text-light-on-surface-variant mt-1">
-          Manage role-based access across global administrators, regional coordinators, and school leads.
+          Manage role-based access and upload network datasets into Convex.
         </p>
       </header>
 
-      <section className="bg-light-surface border border-light-outline-variant rounded overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse">
-            <thead className="bg-light-surface-low border-b border-light-outline-variant">
-              <tr>
-                <th scope="col" className="px-4 py-3 text-xs font-medium text-light-on-surface-variant">
-                  Member
-                </th>
-                <th scope="col" className="px-4 py-3 text-xs font-medium text-light-on-surface-variant">
-                  Region Scope
-                </th>
-                <th scope="col" className="px-4 py-3 text-xs font-medium text-light-on-surface-variant">
-                  Role
-                </th>
-                <th scope="col" className="px-4 py-3 text-xs font-medium text-light-on-surface-variant">
-                  Status
-                </th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-light-outline-variant">
-              {teamMembers.map((member) => (
-                <tr key={member.id} className="hover:bg-light-surface-low">
-                  <td className="px-4 py-3">
-                    <p className="text-xs font-semibold text-light-on-surface">{member.name}</p>
-                    <p className="text-[11px] text-light-on-surface-variant">{member.email}</p>
-                  </td>
-                  <td className="px-4 py-3 text-xs text-light-on-surface-variant">
-                    {member.region}
-                  </td>
-                  <td className="px-4 py-3">
-                    <select
-                      aria-label={`Role for ${member.name}`}
-                      value={member.role}
-                      onChange={(e) =>
-                        setTeamMembers((prev) =>
-                          prev.map((m) =>
-                            m.id === member.id ? { ...m, role: e.target.value } : m
-                          )
-                        )
-                      }
-                      className="px-2 py-1 rounded-sm border border-light-outline-variant bg-light-surface text-xs text-light-on-surface"
-                    >
-                      <option value="Global Administrator">Global Administrator</option>
-                      <option value="Regional Coordinator">Regional Coordinator</option>
-                      <option value="Intervention Lead">Intervention Lead</option>
-                      <option value="Resource Planner">Resource Planner</option>
-                      <option value="Sustainability Auditor">Sustainability Auditor</option>
-                    </select>
-                  </td>
-                  <td className="px-4 py-3">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setTeamMembers((prev) =>
-                          prev.map((m) =>
-                            m.id === member.id ? { ...m, active: !m.active } : m
-                          )
-                        )
-                      }
-                      className={`px-2.5 py-1 rounded-xs text-[11px] font-semibold uppercase ${
-                        member.active
-                          ? 'bg-light-tertiary-container text-light-on-tertiary-container'
-                          : 'bg-light-surface-container text-light-on-surface-variant'
-                      }`}
-                    >
-                      {member.active ? 'Active' : 'Suspended'}
-                    </button>
-                  </td>
+      <DatasetUploadPanel />
+
+      {teamMembers.length === 0 ? (
+        <EmptyDatasetState />
+      ) : (
+        <section className="bg-light-surface border border-light-outline-variant rounded overflow-hidden">
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse">
+              <thead className="bg-light-surface-low border-b border-light-outline-variant">
+                <tr>
+                  <th scope="col" className="px-4 py-3 text-xs font-medium text-light-on-surface-variant">
+                    Member
+                  </th>
+                  <th scope="col" className="px-4 py-3 text-xs font-medium text-light-on-surface-variant">
+                    Region Scope
+                  </th>
+                  <th scope="col" className="px-4 py-3 text-xs font-medium text-light-on-surface-variant">
+                    Role
+                  </th>
+                  <th scope="col" className="px-4 py-3 text-xs font-medium text-light-on-surface-variant">
+                    Status
+                  </th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
+              </thead>
+              <tbody className="divide-y divide-light-outline-variant">
+                {teamMembers.map((member) => (
+                  <tr key={member.id} className="hover:bg-light-surface-low">
+                    <td className="px-4 py-3">
+                      <p className="text-xs font-semibold text-light-on-surface">{member.name}</p>
+                      <p className="text-[11px] text-light-on-surface-variant">{member.email}</p>
+                    </td>
+                    <td className="px-4 py-3 text-xs text-light-on-surface-variant">
+                      {member.region}
+                    </td>
+                    <td className="px-4 py-3">
+                      <select
+                        aria-label={`Role for ${member.name}`}
+                        value={member.role}
+                        onChange={(e) =>
+                          setTeamMembers((prev) =>
+                            prev.map((m) =>
+                              m.id === member.id ? { ...m, role: e.target.value } : m
+                            )
+                          )
+                        }
+                        className="px-2 py-1 rounded-sm border border-light-outline-variant bg-light-surface text-xs text-light-on-surface"
+                      >
+                        <option value="Global Administrator">Global Administrator</option>
+                        <option value="Regional Coordinator">Regional Coordinator</option>
+                        <option value="Intervention Lead">Intervention Lead</option>
+                        <option value="Resource Planner">Resource Planner</option>
+                        <option value="Sustainability Auditor">Sustainability Auditor</option>
+                      </select>
+                    </td>
+                    <td className="px-4 py-3">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setTeamMembers((prev) =>
+                            prev.map((m) =>
+                              m.id === member.id ? { ...m, active: !m.active } : m
+                            )
+                          )
+                        }
+                        className={`px-2.5 py-1 rounded-xs text-[11px] font-semibold uppercase ${
+                          member.active
+                            ? 'bg-light-tertiary-container text-light-on-tertiary-container'
+                            : 'bg-light-surface-container text-light-on-surface-variant'
+                        }`}
+                      >
+                        {member.active ? 'Active' : 'Suspended'}
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
     </div>
   );
 };
