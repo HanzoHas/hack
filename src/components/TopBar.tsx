@@ -16,7 +16,7 @@ import {
   NotificationAlert,
   REPORTING_PERIODS,
   ReportingPeriodId,
-} from '../data/networkData';
+} from '../data/types';
 import { NAV_GROUPS } from './Sidebar';
 
 interface TopBarProps {

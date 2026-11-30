@@ -18,7 +18,7 @@ import {
   PanelLeftOpen,
   X,
 } from 'lucide-react';
-import { NavSectionId, OrganizationId, ORGANIZATIONS } from '../data/networkData';
+import { NavSectionId, OrganizationId, ORGANIZATIONS } from '../data/types';
 
 export interface NavItemConfig {
   id: NavSectionId;

@@ -1,0 +1,32 @@
+﻿node.exe : npm notice run react-example@0.0.0 npx
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Users\Hanzo\AppData\Roaming\ ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (npm notice run react-example@0.0.0 npx:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+npm notice run vitest run src/data/types.test.ts
+
+ RUN  v5.1.2 C:/Users/Hanzo/OneDrive/Desktop/hack
+
+ ❯ src/data/types.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/data/types.test.ts [ src/data/types.test.ts ]
+Error: Cannot find module './types' imported from C:/Users/Hanzo/OneDrive/Desktop/hack/src/data/types.test.ts
+ ❯ src/data/types.test.ts:2:1
+      1| import { describe, it, expect } from 'vitest';
+      2| import { ORGANIZATIONS } from './types';
+       | ^
+      3|
+      4| describe('client constants', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  00:09:04
+   Duration  2.84s (worker 99%, environment 1%)
+

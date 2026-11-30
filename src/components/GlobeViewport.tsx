@@ -18,15 +18,16 @@ import {
   Globe2,
   ArrowRight,
 } from 'lucide-react';
-import {
-  COUNTRIES,
+import type {
   CountryCode,
   CountryRecord,
-  LAYER_META,
   LayerKey,
-  SCHOOLS,
+  RedistributionMatch,
   SchoolRecord,
-} from '../data/networkData';
+} from '../data/types';
+import { LAYER_META } from '../data/types';
+import { iso3Lookup } from '../lib/geo/iso3';
+import { enabledLayersForData } from '../lib/indicators/toCountryRecords';
 
 interface GlobeViewportProps {
   currentLayer: LayerKey;
@@ -35,7 +36,10 @@ interface GlobeViewportProps {
   onChangeCountryFilter: (country: CountryCode | 'all') => void;
   riskFilter: 'all' | 'high' | 'medium';
   onChangeRiskFilter: (risk: 'all' | 'high' | 'medium') => void;
-  selectedCountry: CountryRecord;
+  countries: CountryRecord[];
+  schools: SchoolRecord[];
+  matches?: RedistributionMatch[];
+  selectedCountry: CountryRecord | null;
   selectedSchool: SchoolRecord | null;
   onSelectCountry: (country: CountryRecord) => void;
   onSelectSchool: (school: SchoolRecord) => void;
@@ -66,8 +70,6 @@ interface BeaconHeadAnim {
   phase: number;
   isSelected: boolean;
 }
-
-const MONITORED_ISO_CODES = new Set(['404', '170', '356', '608', '616']);
 
 function latLonToVec3(lat: number, lon: number, radius: number): THREE.Vector3 {
   const phi = (90 - lat) * (Math.PI / 180);
@@ -201,7 +203,10 @@ function createCloudTexture(): THREE.CanvasTexture {
   return tex;
 }
 
-function createEarthTextures(): {
+function createEarthTextures(
+  monitoredIsoCodes: Set<string>,
+  schoolPins: SchoolRecord[]
+): {
   colorMap: THREE.CanvasTexture;
   roughnessMap: THREE.CanvasTexture;
   bumpMap: THREE.CanvasTexture;
@@ -295,7 +300,7 @@ function createEarthTextures(): {
   if (countriesGeo.type === 'FeatureCollection') {
     countriesGeo.features.forEach((feat) => {
       const idStr = String(feat.id ?? '').padStart(3, '0');
-      if (!MONITORED_ISO_CODES.has(idStr)) return;
+      if (!monitoredIsoCodes.has(idStr)) return;
       cCtx.beginPath();
       traceGeometry(cCtx, feat.geometry, W, H);
       cCtx.fillStyle = '#144B6E';
@@ -322,7 +327,7 @@ function createEarthTextures(): {
   cCtx.lineWidth = 1.6;
   cCtx.stroke();
 
-  SCHOOLS.forEach((s) => {
+  schoolPins.forEach((s) => {
     const x = ((s.lon + 180) / 360) * W;
     const y = ((90 - s.lat) / 180) * H;
     const rad = cCtx.createRadialGradient(x, y, 0, x, y, 18);
@@ -382,6 +387,9 @@ export const GlobeViewport: React.FC<GlobeViewportProps> = ({
   onChangeCountryFilter,
   riskFilter,
   onChangeRiskFilter,
+  countries,
+  schools,
+  matches = [],
   selectedCountry,
   selectedSchool,
   onSelectCountry,
@@ -389,6 +397,13 @@ export const GlobeViewport: React.FC<GlobeViewportProps> = ({
   onExploreCountrySchools,
   onOpenInterventions,
 }) => {
+  const enabledLayers = enabledLayersForData({
+    countries,
+    schoolsCount: schools.length,
+  });
+  const effectiveLayer: LayerKey = enabledLayers.has(currentLayer)
+    ? currentLayer
+    : (([...enabledLayers][0] as LayerKey | undefined) ?? 'dropout_risk');
   const sectionRef = useRef<HTMLElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -411,17 +426,27 @@ export const GlobeViewport: React.FC<GlobeViewportProps> = ({
   const sonarRipplesRef = useRef<SonarRipple[]>([]);
   const beaconAnimsRef = useRef<BeaconHeadAnim[]>([]);
   const hoveredMeshRef = useRef<THREE.Object3D | null>(null);
-  const currentLayerRef = useRef<LayerKey>(currentLayer);
+  const currentLayerRef = useRef<LayerKey>(effectiveLayer);
   const onSelectCountryRef = useRef(onSelectCountry);
   const onSelectSchoolRef = useRef(onSelectSchool);
+  const countriesRef = useRef(countries);
+  const schoolsRef = useRef(schools);
+  const matchesRef = useRef(matches);
+  const arcsGroupRef = useRef<THREE.Group | null>(null);
 
   useEffect(() => {
     autoRotateRef.current = isAutoRotating;
   }, [isAutoRotating]);
 
   useEffect(() => {
-    currentLayerRef.current = currentLayer;
-  }, [currentLayer]);
+    currentLayerRef.current = effectiveLayer;
+  }, [effectiveLayer]);
+
+  useEffect(() => {
+    countriesRef.current = countries;
+    schoolsRef.current = schools;
+    matchesRef.current = matches;
+  }, [countries, schools, matches]);
 
   useEffect(() => {
     onSelectCountryRef.current = onSelectCountry;
@@ -495,7 +520,15 @@ export const GlobeViewport: React.FC<GlobeViewportProps> = ({
       scene.add(globeGroup);
 
       // Earth Sphere
-      const { colorMap, roughnessMap, bumpMap } = createEarthTextures();
+      const monitored = new Set(
+        countriesRef.current
+          .map((c) => iso3Lookup(c.code)?.numeric)
+          .filter((n): n is string => Boolean(n))
+      );
+      const { colorMap, roughnessMap, bumpMap } = createEarthTextures(
+        monitored,
+        schoolsRef.current
+      );
       const earthGeo = new THREE.SphereGeometry(1, 96, 96);
       const earthMat = new THREE.MeshStandardMaterial({
         map: colorMap,
@@ -589,15 +622,7 @@ export const GlobeViewport: React.FC<GlobeViewportProps> = ({
 
       const arcsGroup = new THREE.Group();
       globeGroup.add(arcsGroup);
-
-      // Multi-Packet Redistribution Arc Streams
-      const arcCoords: [[number, number], [number, number]][] = [
-        [[-1.29, 36.82], [-0.51, 35.27]],
-        [[18.52, 73.85], [26.91, 75.78]],
-        [[52.22, 21.01], [10.31, 123.88]],
-        [[4.71, -74.07], [6.24, -75.58]],
-        [[-1.03, 37.07], [0.51, 35.26]],
-      ];
+      arcsGroupRef.current = arcsGroup;
 
       const animatedPackets: {
         curve: THREE.QuadraticBezierCurve3;
@@ -607,47 +632,62 @@ export const GlobeViewport: React.FC<GlobeViewportProps> = ({
         speed: number;
       }[] = [];
 
-      arcCoords.forEach(([startLatLon, endLatLon], idx) => {
-        const start = latLonToVec3(startLatLon[0], startLatLon[1], 1.008);
-        const end = latLonToVec3(endLatLon[0], endLatLon[1], 1.008);
-        const dist = start.distanceTo(end);
-        const midHeight = 1.06 + Math.min(0.32, dist * 0.25);
-        const mid = start.clone().add(end).multiplyScalar(0.5).normalize().multiplyScalar(midHeight);
-        const curve = new THREE.QuadraticBezierCurve3(start, mid, end);
+      const buildArcs = () => {
+        while (arcsGroup.children.length > 0) {
+          arcsGroup.remove(arcsGroup.children[0]);
+        }
+        animatedPackets.length = 0;
+        const schoolByName = new Map(schoolsRef.current.map((s) => [s.name, s]));
+        matchesRef.current.forEach((m, idx) => {
+          const from = schoolByName.get(m.fromSchool);
+          const to = schoolByName.get(m.toSchool);
+          if (!from || !to) return;
+          const start = latLonToVec3(from.lat, from.lon, 1.008);
+          const end = latLonToVec3(to.lat, to.lon, 1.008);
+          const dist = start.distanceTo(end);
+          const midHeight = 1.06 + Math.min(0.32, dist * 0.25);
+          const mid = start
+            .clone()
+            .add(end)
+            .multiplyScalar(0.5)
+            .normalize()
+            .multiplyScalar(midHeight);
+          const curve = new THREE.QuadraticBezierCurve3(start, mid, end);
 
-        const arcGeo = new THREE.BufferGeometry().setFromPoints(curve.getPoints(56));
-        const arcMat = new THREE.LineBasicMaterial({
-          color: 0x22d3ee,
-          transparent: true,
-          opacity: 0.5,
-        });
-        arcsGroup.add(new THREE.Line(arcGeo, arcMat));
-
-        // 2 staggered luminous packets per arc
-        for (let pIdx = 0; pIdx < 2; pIdx++) {
-          const packetGeo = new THREE.SphereGeometry(0.011, 10, 10);
-          const packetMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
-          const packet = new THREE.Mesh(packetGeo, packetMat);
-
-          const trailGeo = new THREE.SphereGeometry(0.016, 10, 10);
-          const trailMat = new THREE.MeshBasicMaterial({
+          const arcGeo = new THREE.BufferGeometry().setFromPoints(curve.getPoints(56));
+          const arcMat = new THREE.LineBasicMaterial({
             color: 0x22d3ee,
             transparent: true,
-            opacity: 0.45,
+            opacity: 0.5,
           });
-          const trail = new THREE.Mesh(trailGeo, trailMat);
+          arcsGroup.add(new THREE.Line(arcGeo, arcMat));
 
-          arcsGroup.add(packet);
-          arcsGroup.add(trail);
-          animatedPackets.push({
-            curve,
-            mesh: packet,
-            trailMesh: trail,
-            offset: idx * 0.21 + pIdx * 0.5,
-            speed: 0.19 + idx * 0.018,
-          });
-        }
-      });
+          for (let pIdx = 0; pIdx < 2; pIdx++) {
+            const packetGeo = new THREE.SphereGeometry(0.011, 10, 10);
+            const packetMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+            const packet = new THREE.Mesh(packetGeo, packetMat);
+
+            const trailGeo = new THREE.SphereGeometry(0.016, 10, 10);
+            const trailMat = new THREE.MeshBasicMaterial({
+              color: 0x22d3ee,
+              transparent: true,
+              opacity: 0.45,
+            });
+            const trail = new THREE.Mesh(trailGeo, trailMat);
+
+            arcsGroup.add(packet);
+            arcsGroup.add(trail);
+            animatedPackets.push({
+              curve,
+              mesh: packet,
+              trailMesh: trail,
+              offset: idx * 0.21 + pIdx * 0.5,
+              speed: 0.19 + idx * 0.018,
+            });
+          }
+        });
+      };
+      buildArcs();
 
       let currentRotX = targetRotXRef.current;
       let currentRotY = targetRotYRef.current;
@@ -890,10 +930,10 @@ export const GlobeViewport: React.FC<GlobeViewportProps> = ({
     beaconAnimsRef.current = [];
 
     // Country Anchor Rings + Expanding Sonar Waves
-    COUNTRIES.forEach((c, idx) => {
+    countries.forEach((c, idx) => {
       if (countryFilter !== 'all' && c.code !== countryFilter) return;
       const pos = latLonToVec3(c.lat, c.lon, 1.006);
-      const isSelected = !selectedSchool && selectedCountry.code === c.code;
+      const isSelected = !selectedSchool && selectedCountry?.code === c.code;
       const ringGeo = new THREE.RingGeometry(
         isSelected ? 0.032 : 0.025,
         isSelected ? 0.048 : 0.038,
@@ -936,8 +976,8 @@ export const GlobeViewport: React.FC<GlobeViewportProps> = ({
       }
     });
 
-    // 30 Elevated 3D School Beacon Pins
-    SCHOOLS.forEach((s, idx) => {
+    // Elevated 3D School Beacon Pins
+    schools.forEach((s, idx) => {
       if (countryFilter !== 'all' && s.country !== countryFilter) return;
       if (riskFilter === 'high' && s.risk !== 'high') return;
       if (riskFilter === 'medium' && s.risk === 'low') return;
@@ -1078,7 +1118,7 @@ export const GlobeViewport: React.FC<GlobeViewportProps> = ({
             className="bg-navy-rail border border-navy-rail-border rounded-sm px-2.5 py-1 text-xs font-medium text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-cyan-glow"
           >
             <option value="all">All 5 Countries</option>
-            {COUNTRIES.map((c) => (
+            {countries.map((c) => (
               <option key={c.code} value={c.code}>
                 {c.name}
               </option>
@@ -1276,8 +1316,8 @@ export const GlobeViewport: React.FC<GlobeViewportProps> = ({
                     type="button"
                     onClick={() => {
                       const parent =
-                        COUNTRIES.find((c) => c.code === selectedSchool.country) || COUNTRIES[0];
-                      onSelectCountry(parent);
+                        countries.find((c) => c.code === selectedSchool.country) || countries[0];
+                      if (parent) onSelectCountry(parent);
                     }}
                     className="px-2.5 py-1 rounded-sm bg-navy-rail border border-navy-rail-border text-[11px] font-medium text-dark-on-surface hover:border-cyan-glow whitespace-nowrap shrink-0 transition-colors"
                   >
@@ -1362,7 +1402,7 @@ export const GlobeViewport: React.FC<GlobeViewportProps> = ({
                   </button>
                 )}
               </motion.div>
-            ) : (
+            ) : selectedCountry ? (
               <motion.div
                 key={`country-${selectedCountry.code}`}
                 initial={{ opacity: 0, y: 6 }}
@@ -1455,7 +1495,7 @@ export const GlobeViewport: React.FC<GlobeViewportProps> = ({
                   Explore {selectedCountry.name} Intelligence
                 </button>
               </motion.div>
-            )}
+            ) : null}
           </AnimatePresence>
 
           {/* Compact Map Activity Timeline */}

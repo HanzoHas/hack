@@ -5,8 +5,7 @@ import {
   Leaf,
   PackageCheck,
 } from 'lucide-react';
-import {
-  COUNTRIES,
+import type {
   CountryCode,
   CountryRecord,
   InterventionCaseRecord,
@@ -17,11 +16,10 @@ import {
   RedistributionMatch,
   ResourceRequestRecord,
   RiskLevel,
-  SCHOOLS,
   SchoolRecord,
-  STUDENT_COHORTS,
-} from '../data/networkData';
-import type { TeamMember } from '../data/types';
+  StudentCohortRecord,
+  TeamMember,
+} from '../data/types';
 import { DatasetUploadPanel } from './DatasetUploadPanel';
 import { EmptyDatasetState } from './EmptyDatasetState';
 import { GlobeViewport } from './GlobeViewport';
@@ -31,7 +29,9 @@ interface IntelligenceViewsProps {
   searchQuery: string;
   countryFilter: CountryCode | 'all';
   onChangeCountryFilter: (c: CountryCode | 'all') => void;
-  selectedCountry: CountryRecord;
+  countries: CountryRecord[];
+  schools: SchoolRecord[];
+  selectedCountry: CountryRecord | null;
   selectedSchool: SchoolRecord | null;
   onSelectCountry: (c: CountryRecord) => void;
   onSelectSchool: (s: SchoolRecord) => void;
@@ -61,6 +61,8 @@ export const IntelligenceViews: React.FC<IntelligenceViewsProps> = ({
   searchQuery,
   countryFilter,
   onChangeCountryFilter,
+  countries,
+  schools,
   selectedCountry,
   selectedSchool,
   onSelectCountry,
@@ -80,7 +82,7 @@ export const IntelligenceViews: React.FC<IntelligenceViewsProps> = ({
 }) => {
   const [riskTab, setRiskTab] = useState<'all' | RiskLevel>('all');
   const [caseTab, setCaseTab] = useState<'all' | InterventionCaseRecord['status']>('all');
-  const [newCaseSchoolId, setNewCaseSchoolId] = useState<string>(SCHOOLS[0].id);
+  const [newCaseSchoolId, setNewCaseSchoolId] = useState<string>('');
   const [newCaseTitle, setNewCaseTitle] = useState('');
   const [newCaseSummary, setNewCaseSummary] = useState('');
   const [showNewCaseForm, setShowNewCaseForm] = useState(false);
@@ -89,17 +91,18 @@ export const IntelligenceViews: React.FC<IntelligenceViewsProps> = ({
   const [resourceRiskFilter, setResourceRiskFilter] = useState<'all' | 'high' | 'medium'>('all');
 
   const [newMilestoneTitle, setNewMilestoneTitle] = useState('');
-  const [newMilestoneCountry, setNewMilestoneCountry] = useState<CountryCode>('KE');
+  const [newMilestoneCountry, setNewMilestoneCountry] = useState<CountryCode>('');
   const [newMilestoneDate, setNewMilestoneDate] = useState('2026-12-14');
 
   const [teamMembers, setTeamMembers] = useState<TeamMember[]>([]);
+  const studentCohorts: StudentCohortRecord[] = [];
 
   const q = searchQuery.trim().toLowerCase();
 
-  const scopedCountries = COUNTRIES.filter(
+  const scopedCountries = countries.filter(
     (c) => countryFilter === 'all' || c.code === countryFilter
   );
-  const scopedSchools = SCHOOLS.filter(
+  const scopedSchools = schools.filter(
     (s) => countryFilter === 'all' || s.country === countryFilter
   );
 
@@ -217,7 +220,7 @@ export const IntelligenceViews: React.FC<IntelligenceViewsProps> = ({
   // 2. Early Warning System & Student Directory
   if (activeNav === 'early-warning' || activeNav === 'student-directory') {
     const isWarningView = activeNav === 'early-warning';
-    const filteredStudents = STUDENT_COHORTS.filter((stu) => {
+    const filteredStudents = studentCohorts.filter((stu) => {
       if (countryFilter !== 'all' && stu.country !== countryFilter) return false;
       if (isWarningView && riskTab === 'all' && stu.risk === 'low') return false;
       if (riskTab !== 'all' && stu.risk !== riskTab) return false;
@@ -535,7 +538,7 @@ export const IntelligenceViews: React.FC<IntelligenceViewsProps> = ({
                 onChange={(e) => setNewCaseSchoolId(e.target.value)}
                 className="w-full px-2.5 py-1.5 rounded-sm border border-light-outline-variant bg-light-surface-low text-xs text-light-on-surface"
               >
-                {SCHOOLS.map((s) => (
+                {schools.map((s) => (
                   <option key={s.id} value={s.id}>
                     {s.name} ({s.country})
                   </option>
@@ -691,6 +694,9 @@ export const IntelligenceViews: React.FC<IntelligenceViewsProps> = ({
           onChangeCountryFilter={onChangeCountryFilter}
           riskFilter={resourceRiskFilter}
           onChangeRiskFilter={setResourceRiskFilter}
+          countries={countries}
+          schools={schools}
+          matches={matches}
           selectedCountry={selectedCountry}
           selectedSchool={selectedSchool}
           onSelectCountry={onSelectCountry}
@@ -999,7 +1005,7 @@ export const IntelligenceViews: React.FC<IntelligenceViewsProps> = ({
             onChange={(e) => setNewMilestoneCountry(e.target.value as CountryCode)}
             className="px-2.5 py-1.5 rounded-sm border border-light-outline-variant bg-light-surface-low text-xs text-light-on-surface"
           >
-            {COUNTRIES.map((c) => (
+            {countries.map((c) => (
               <option key={c.code} value={c.code}>
                 {c.name}
               </option>

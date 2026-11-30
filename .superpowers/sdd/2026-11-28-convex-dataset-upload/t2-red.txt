@@ -1,0 +1,33 @@
+﻿node.exe : npm notice run react-example@0.0.0 npx
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Users\Hanzo\AppData\Roaming\ ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (npm notice run react-example@0.0.0 npx:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+npm notice run vitest run src/lib/csv/parseCountryIndicators.test.ts
+
+ RUN  v5.1.2 C:/Users/Hanzo/OneDrive/Desktop/hack
+
+ ❯ src/lib/csv/parseCountryIndicators.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/csv/parseCountryIndicators.test.ts [ src/lib/csv/parseCountryIndicators.test.ts ]
+Error: Cannot find module './parseCountryIndicators' imported from 
+C:/Users/Hanzo/OneDrive/Desktop/hack/src/lib/csv/parseCountryIndicators.test.ts
+ ❯ src/lib/csv/parseCountryIndicators.test.ts:2:1
+      1| import { describe, it, expect } from 'vitest';
+      2| import { parseCountryIndicatorsCsv } from './parseCountryIndicators';
+       | ^
+      3|
+      4| describe('parseCountryIndicatorsCsv', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  00:23:48
+   Duration  742ms (worker 93%, environment 7%)
+

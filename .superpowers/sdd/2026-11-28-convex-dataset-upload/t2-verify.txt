@@ -1,0 +1,17 @@
+﻿node.exe : npm notice run react-example@0.0.0 npx
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Users\Hanzo\AppData\Roaming\ ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (npm notice run react-example@0.0.0 npx:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+npm notice run vitest run src/lib/csv/parseCountryIndicators.test.ts
+
+ RUN  v5.1.2 C:/Users/Hanzo/OneDrive/Desktop/hack
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  00:38:08
+   Duration  825ms (transform 38%, import 34%, tests 15%, worker 13%, environment 1%)
+

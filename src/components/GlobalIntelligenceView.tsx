@@ -1,18 +1,17 @@
 import React, { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Download, Radar, Info, FlaskConical } from 'lucide-react';
-import {
-  COUNTRIES,
+import type {
   CountryCode,
   CountryRecord,
   InterventionCaseRecord,
   LayerKey,
-  REPORTING_PERIODS,
   ReportingPeriodId,
   RedistributionMatch,
-  SCHOOLS,
   SchoolRecord,
-} from '../data/networkData';
+} from '../data/types';
+import { REPORTING_PERIODS } from '../data/types';
+import { EmptyDatasetState } from './EmptyDatasetState';
 import { GlobeViewport } from './GlobeViewport';
 
 interface GlobalIntelligenceViewProps {
@@ -20,7 +19,9 @@ interface GlobalIntelligenceViewProps {
   countryFilter: CountryCode | 'all';
   onChangeCountryFilter: (country: CountryCode | 'all') => void;
   reportingPeriod: ReportingPeriodId;
-  selectedCountry: CountryRecord;
+  countries: CountryRecord[];
+  schools: SchoolRecord[];
+  selectedCountry: CountryRecord | null;
   selectedSchool: SchoolRecord | null;
   onSelectCountry: (country: CountryRecord) => void;
   onSelectSchool: (school: SchoolRecord) => void;
@@ -34,6 +35,8 @@ export const GlobalIntelligenceView: React.FC<GlobalIntelligenceViewProps> = ({
   countryFilter,
   onChangeCountryFilter,
   reportingPeriod,
+  countries,
+  schools,
   selectedCountry,
   selectedSchool,
   onSelectCountry,
@@ -42,6 +45,7 @@ export const GlobalIntelligenceView: React.FC<GlobalIntelligenceViewProps> = ({
   matches,
   onOpenSchoolCases,
 }) => {
+  if (!selectedCountry) return <EmptyDatasetState />;
   const [currentLayer, setCurrentLayer] = useState<LayerKey>('dropout_risk');
   const [riskFilter, setRiskFilter] = useState<'all' | 'high' | 'medium'>('all');
   const [directoryTab, setDirectoryTab] = useState<'countries' | 'schools'>('countries');
@@ -52,10 +56,10 @@ export const GlobalIntelligenceView: React.FC<GlobalIntelligenceViewProps> = ({
   const periodMeta =
     REPORTING_PERIODS.find((p) => p.id === reportingPeriod) || REPORTING_PERIODS[0];
 
-  const scopedCountries = COUNTRIES.filter(
+  const scopedCountries = countries.filter(
     (c) => countryFilter === 'all' || c.code === countryFilter
   );
-  const scopedSchools = SCHOOLS.filter(
+  const scopedSchools = schools.filter(
     (s) => countryFilter === 'all' || s.country === countryFilter
   );
 
@@ -130,8 +134,8 @@ export const GlobalIntelligenceView: React.FC<GlobalIntelligenceViewProps> = ({
     setRiskFilter('high');
     const targetSchool =
       filteredSchools.find((s) => s.risk === 'high') ||
-      SCHOOLS.find((s) => s.risk === 'high') ||
-      SCHOOLS[0];
+      schools.find((s) => s.risk === 'high') ||
+      schools[0];
     onSelectSchool(targetSchool);
     globeSectionAnchorRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   };
@@ -346,6 +350,9 @@ export const GlobalIntelligenceView: React.FC<GlobalIntelligenceViewProps> = ({
           onChangeCountryFilter={onChangeCountryFilter}
           riskFilter={riskFilter}
           onChangeRiskFilter={setRiskFilter}
+          countries={countries}
+          schools={schools}
+          matches={matches}
           selectedCountry={selectedCountry}
           selectedSchool={selectedSchool}
           onSelectCountry={onSelectCountry}

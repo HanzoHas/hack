@@ -1,0 +1,33 @@
+﻿node.exe : npm notice run react-example@0.0.0 npx
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Users\Hanzo\AppData\Roaming\ ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (npm notice run react-example@0.0.0 npx:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+npm notice run vitest run src/lib/indicators/toCountryRecords.test.ts
+
+ RUN  v5.1.2 C:/Users/Hanzo/OneDrive/Desktop/hack
+
+ ❯ src/lib/indicators/toCountryRecords.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/indicators/toCountryRecords.test.ts [ src/lib/indicators/toCountryRecords.test.ts ]
+Error: Cannot find module './toCountryRecords' imported from 
+C:/Users/Hanzo/OneDrive/Desktop/hack/src/lib/indicators/toCountryRecords.test.ts
+ ❯ src/lib/indicators/toCountryRecords.test.ts:2:1
+      1| import { describe, it, expect } from 'vitest';
+      2| import { toCountryRecords } from './toCountryRecords';
+       | ^
+      3|
+      4| describe('toCountryRecords', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  01:03:28
+   Duration  725ms (worker 94%, environment 6%)
+

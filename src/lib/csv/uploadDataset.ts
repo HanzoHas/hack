@@ -1,5 +1,6 @@
 import type { CountryIndicatorInsert } from './parseCountryIndicators';
 import { parseCountryIndicatorsCsv } from './parseCountryIndicators';
+import { operationalParsers } from './parseOperational';
 
 const BATCH_SIZE = 200;
 
@@ -46,4 +47,17 @@ export async function uploadCountryIndicators(
     log: mutations.log,
     filename,
   });
+}
+
+export async function uploadOperationalDataset(
+  text: string,
+  filename: string,
+  datasetType: Exclude<keyof typeof operationalParsers, never>,
+  replace: (args: { rows: unknown[] }) => Promise<{ inserted: number }>,
+  log: LogUpload
+): Promise<{ rowCount: number }> {
+  const rows = operationalParsers[datasetType](text) as unknown[];
+  await replace({ rows });
+  await log({ datasetType, filename, rowCount: rows.length, status: 'ok' });
+  return { rowCount: rows.length };
 }

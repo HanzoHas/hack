@@ -3,7 +3,7 @@ import { useMutation, useQuery } from 'convex/react';
 import { Upload } from 'lucide-react';
 import { api } from '../../convex/_generated/api';
 import type { DatasetType } from '../data/types';
-import { uploadCountryIndicators } from '../lib/csv/uploadDataset';
+import { uploadCountryIndicators, uploadOperationalDataset } from '../lib/csv/uploadDataset';
 
 const DATASET_OPTIONS: { value: DatasetType; label: string; columns: string }[] = [
   {
@@ -56,6 +56,13 @@ export const DatasetUploadPanel: React.FC = () => {
   const clearAll = useMutation(api.countryIndicators.clearAll);
   const insertBatch = useMutation(api.countryIndicators.insertBatch);
   const logUpload = useMutation(api.uploads.log);
+  const replaceSchools = useMutation(api.operational.replaceSchools);
+  const replaceStudentCohorts = useMutation(api.operational.replaceStudentCohorts);
+  const replaceInterventionCases = useMutation(api.operational.replaceInterventionCases);
+  const replaceMaterialInventory = useMutation(api.operational.replaceMaterialInventory);
+  const replaceRedistributionMatches = useMutation(api.operational.replaceRedistributionMatches);
+  const replaceResourceRequests = useMutation(api.operational.replaceResourceRequests);
+  const replacePlannerMilestones = useMutation(api.operational.replacePlannerMilestones);
 
   const selected = DATASET_OPTIONS.find((o) => o.value === datasetType)!;
 
@@ -66,20 +73,24 @@ export const DatasetUploadPanel: React.FC = () => {
       setError('Choose a CSV file first.');
       return;
     }
-    if (datasetType !== 'country_indicators') {
-      setError('This dataset type will be available after operational upload support ships.');
-      return;
-    }
-
     setBusy(true);
     try {
       const text = await file.text();
-      const result = await uploadCountryIndicators(text, file.name, {
-        clearAll,
-        insertBatch,
-        log: logUpload,
-      });
-      setSuccess(`Uploaded ${result.rowCount} country indicator rows.`);
+      const result = datasetType === 'country_indicators'
+        ? await uploadCountryIndicators(text, file.name, { clearAll, insertBatch, log: logUpload })
+        : await uploadOperationalDataset(text, file.name, datasetType as any, ({ rows }) => {
+            const mutation = ({
+              schools: replaceSchools,
+              student_cohorts: replaceStudentCohorts,
+              intervention_cases: replaceInterventionCases,
+              material_inventory: replaceMaterialInventory,
+              redistribution_matches: replaceRedistributionMatches,
+              resource_requests: replaceResourceRequests,
+              planner_milestones: replacePlannerMilestones,
+            } as Record<string, (args: { rows: unknown[] }) => Promise<{ inserted: number }>)[datasetType];
+            return mutation({ rows });
+          }, logUpload);
+      setSuccess(`Uploaded ${result.rowCount} ${selected.label.toLowerCase()} rows.`);
       setFile(null);
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Upload failed');
